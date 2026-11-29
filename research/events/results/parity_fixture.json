@@ -1,0 +1,934 @@
+[
+ {
+  "tokens": [
+   "n:bowl",
+   "n:cereal",
+   "v:pour",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.9998,
+   "coffee": 4.2e-05,
+   "friedegg": 3e-06,
+   "juice": 1e-05,
+   "milk": 9e-06,
+   "pancake": 1e-06,
+   "salat": 2.5e-05,
+   "sandwich": 8e-06,
+   "scrambledegg": 5.8e-05,
+   "tea": 4.4e-05
+  }
+ },
+ {
+  "tokens": [
+   "n:cereal",
+   "v:pour"
+  ],
+  "probabilities": {
+   "cereals": 0.992423,
+   "coffee": 0.001739,
+   "friedegg": 0.000834,
+   "juice": 0.000425,
+   "milk": 0.000391,
+   "pancake": 0.0001,
+   "salat": 0.000362,
+   "sandwich": 0.00054,
+   "scrambledegg": 0.000822,
+   "tea": 0.002364
+  }
+ },
+ {
+  "tokens": [
+   "n:bowl",
+   "n:egg",
+   "n:pan",
+   "n:pepper",
+   "n:salt",
+   "v:add",
+   "v:butter",
+   "v:crack",
+   "v:pour",
+   "v:stir",
+   "v:stirfry",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 7e-06,
+   "coffee": 0.0,
+   "friedegg": 2e-06,
+   "juice": 0.0,
+   "milk": 0.0,
+   "pancake": 1.2e-05,
+   "salat": 0.0,
+   "sandwich": 0.0,
+   "scrambledegg": 0.99998,
+   "tea": 0.0
+  }
+ },
+ {
+  "tokens": [
+   "n:bun",
+   "n:butter",
+   "n:knife",
+   "n:topping",
+   "v:cut",
+   "v:put",
+   "v:smear",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 4e-06,
+   "coffee": 6e-06,
+   "friedegg": 2e-06,
+   "juice": 1.3e-05,
+   "milk": 3e-06,
+   "pancake": 0.0,
+   "salat": 2.4e-05,
+   "sandwich": 0.999936,
+   "scrambledegg": 6e-06,
+   "tea": 5e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:egg",
+   "n:plate",
+   "v:crack",
+   "v:fry",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.000229,
+   "coffee": 0.000273,
+   "friedegg": 0.996328,
+   "juice": 0.000219,
+   "milk": 4.8e-05,
+   "pancake": 0.000428,
+   "salat": 0.000247,
+   "sandwich": 0.000227,
+   "scrambledegg": 0.001797,
+   "tea": 0.000204
+  }
+ },
+ {
+  "tokens": [
+   "n:fruit",
+   "v:cut",
+   "v:peel"
+  ],
+  "probabilities": {
+   "cereals": 4.9e-05,
+   "coffee": 0.000164,
+   "friedegg": 0.000125,
+   "juice": 0.000317,
+   "milk": 0.000105,
+   "pancake": 1.7e-05,
+   "salat": 0.998325,
+   "sandwich": 0.000581,
+   "scrambledegg": 0.000107,
+   "tea": 0.00021
+  }
+ },
+ {
+  "tokens": [
+   "n:bun",
+   "n:butter",
+   "n:topping",
+   "v:cut",
+   "v:put",
+   "v:smear"
+  ],
+  "probabilities": {
+   "cereals": 3e-06,
+   "coffee": 5e-06,
+   "friedegg": 3e-06,
+   "juice": 1e-05,
+   "milk": 4e-06,
+   "pancake": 1e-06,
+   "salat": 2.4e-05,
+   "sandwich": 0.999938,
+   "scrambledegg": 6e-06,
+   "tea": 6e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:coffee",
+   "n:milk",
+   "v:pour"
+  ],
+  "probabilities": {
+   "cereals": 0.001707,
+   "coffee": 0.99026,
+   "friedegg": 0.00028,
+   "juice": 0.000241,
+   "milk": 0.006087,
+   "pancake": 0.000389,
+   "salat": 0.000223,
+   "sandwich": 0.000306,
+   "scrambledegg": 0.000203,
+   "tea": 0.000305
+  }
+ },
+ {
+  "tokens": [
+   "n:fruit",
+   "v:cut",
+   "v:peel"
+  ],
+  "probabilities": {
+   "cereals": 4.9e-05,
+   "coffee": 0.000164,
+   "friedegg": 0.000125,
+   "juice": 0.000317,
+   "milk": 0.000105,
+   "pancake": 1.7e-05,
+   "salat": 0.998325,
+   "sandwich": 0.000581,
+   "scrambledegg": 0.000107,
+   "tea": 0.00021
+  }
+ },
+ {
+  "tokens": [
+   "n:milk",
+   "n:powder",
+   "v:pour",
+   "v:spoon"
+  ],
+  "probabilities": {
+   "cereals": 5e-05,
+   "coffee": 1.9e-05,
+   "friedegg": 4e-06,
+   "juice": 6e-06,
+   "milk": 0.999854,
+   "pancake": 5.1e-05,
+   "salat": 5e-06,
+   "sandwich": 6e-06,
+   "scrambledegg": 3e-06,
+   "tea": 4e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:cup",
+   "n:teabag",
+   "n:water",
+   "v:add",
+   "v:pour",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 3e-06,
+   "coffee": 2.6e-05,
+   "friedegg": 1e-06,
+   "juice": 1e-06,
+   "milk": 1.9e-05,
+   "pancake": 0.0,
+   "salat": 1e-06,
+   "sandwich": 1e-06,
+   "scrambledegg": 2e-06,
+   "tea": 0.999947
+  }
+ },
+ {
+  "tokens": [
+   "n:milk",
+   "n:powder",
+   "v:pour",
+   "v:spoon",
+   "v:stir"
+  ],
+  "probabilities": {
+   "cereals": 0.000115,
+   "coffee": 3.6e-05,
+   "friedegg": 1e-06,
+   "juice": 9e-06,
+   "milk": 0.999592,
+   "pancake": 0.00017,
+   "salat": 9e-06,
+   "sandwich": 9e-06,
+   "scrambledegg": 5.3e-05,
+   "tea": 5e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:orange",
+   "v:cut",
+   "v:squeeze"
+  ],
+  "probabilities": {
+   "cereals": 0.000156,
+   "coffee": 0.00025,
+   "friedegg": 0.000205,
+   "juice": 0.997068,
+   "milk": 0.000153,
+   "pancake": 2.8e-05,
+   "salat": 0.000692,
+   "sandwich": 0.000923,
+   "scrambledegg": 0.000204,
+   "tea": 0.000322
+  }
+ },
+ {
+  "tokens": [
+   "n:milk",
+   "n:powder",
+   "v:pour",
+   "v:spoon",
+   "v:stir"
+  ],
+  "probabilities": {
+   "cereals": 0.000115,
+   "coffee": 3.6e-05,
+   "friedegg": 1e-06,
+   "juice": 9e-06,
+   "milk": 0.999592,
+   "pancake": 0.00017,
+   "salat": 9e-06,
+   "sandwich": 9e-06,
+   "scrambledegg": 5.3e-05,
+   "tea": 5e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:egg",
+   "n:oil",
+   "v:crack",
+   "v:pour",
+   "v:stirfry"
+  ],
+  "probabilities": {
+   "cereals": 0.000218,
+   "coffee": 0.000275,
+   "friedegg": 0.003908,
+   "juice": 0.000104,
+   "milk": 0.0002,
+   "pancake": 0.001066,
+   "salat": 7.8e-05,
+   "sandwich": 0.000108,
+   "scrambledegg": 0.993866,
+   "tea": 0.000176
+  }
+ },
+ {
+  "tokens": [
+   "n:bun",
+   "n:butter",
+   "n:topping",
+   "v:cut",
+   "v:put",
+   "v:smear"
+  ],
+  "probabilities": {
+   "cereals": 3e-06,
+   "coffee": 5e-06,
+   "friedegg": 3e-06,
+   "juice": 1e-05,
+   "milk": 4e-06,
+   "pancake": 1e-06,
+   "salat": 2.4e-05,
+   "sandwich": 0.999938,
+   "scrambledegg": 6e-06,
+   "tea": 6e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:dough",
+   "n:egg",
+   "n:flour",
+   "n:milk",
+   "v:crack",
+   "v:pour",
+   "v:stir"
+  ],
+  "probabilities": {
+   "cereals": 0.000284,
+   "coffee": 0.000187,
+   "friedegg": 9.4e-05,
+   "juice": 4.4e-05,
+   "milk": 0.000651,
+   "pancake": 0.994102,
+   "salat": 4e-05,
+   "sandwich": 4.6e-05,
+   "scrambledegg": 0.004524,
+   "tea": 2.9e-05
+  }
+ },
+ {
+  "tokens": [
+   "n:milk",
+   "n:powder",
+   "v:pour",
+   "v:spoon"
+  ],
+  "probabilities": {
+   "cereals": 5e-05,
+   "coffee": 1.9e-05,
+   "friedegg": 4e-06,
+   "juice": 6e-06,
+   "milk": 0.999854,
+   "pancake": 5.1e-05,
+   "salat": 5e-06,
+   "sandwich": 6e-06,
+   "scrambledegg": 3e-06,
+   "tea": 4e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:bun",
+   "n:butter",
+   "v:cut",
+   "v:smear"
+  ],
+  "probabilities": {
+   "cereals": 1.7e-05,
+   "coffee": 2.5e-05,
+   "friedegg": 2e-05,
+   "juice": 5.2e-05,
+   "milk": 1.8e-05,
+   "pancake": 3e-06,
+   "salat": 6.5e-05,
+   "sandwich": 0.999754,
+   "scrambledegg": 1.9e-05,
+   "tea": 2.8e-05
+  }
+ },
+ {
+  "tokens": [
+   "n:cup",
+   "n:teabag",
+   "n:water",
+   "v:add",
+   "v:pour",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 3e-06,
+   "coffee": 2.6e-05,
+   "friedegg": 1e-06,
+   "juice": 1e-06,
+   "milk": 1.9e-05,
+   "pancake": 0.0,
+   "salat": 1e-06,
+   "sandwich": 1e-06,
+   "scrambledegg": 2e-06,
+   "tea": 0.999947
+  }
+ },
+ {
+  "tokens": [
+   "n:coffee",
+   "n:cup",
+   "v:pour",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 5.8e-05,
+   "coffee": 0.9985,
+   "friedegg": 2e-05,
+   "juice": 1.9e-05,
+   "milk": 6.9e-05,
+   "pancake": 3e-06,
+   "salat": 1.4e-05,
+   "sandwich": 1.5e-05,
+   "scrambledegg": 2.9e-05,
+   "tea": 0.001273
+  }
+ },
+ {
+  "tokens": [
+   "n:cereal",
+   "v:pour"
+  ],
+  "probabilities": {
+   "cereals": 0.992423,
+   "coffee": 0.001739,
+   "friedegg": 0.000834,
+   "juice": 0.000425,
+   "milk": 0.000391,
+   "pancake": 0.0001,
+   "salat": 0.000362,
+   "sandwich": 0.00054,
+   "scrambledegg": 0.000822,
+   "tea": 0.002364
+  }
+ },
+ {
+  "tokens": [
+   "n:cereal",
+   "n:milk",
+   "v:pour"
+  ],
+  "probabilities": {
+   "cereals": 0.990552,
+   "coffee": 0.000952,
+   "friedegg": 0.000259,
+   "juice": 0.00022,
+   "milk": 0.006677,
+   "pancake": 0.000347,
+   "salat": 0.000198,
+   "sandwich": 0.000279,
+   "scrambledegg": 0.000173,
+   "tea": 0.000344
+  }
+ },
+ {
+  "tokens": [
+   "n:juice",
+   "n:orange",
+   "v:cut",
+   "v:pour",
+   "v:squeeze"
+  ],
+  "probabilities": {
+   "cereals": 0.000199,
+   "coffee": 0.00023,
+   "friedegg": 0.000105,
+   "juice": 0.998201,
+   "milk": 0.000457,
+   "pancake": 2.5e-05,
+   "salat": 0.000217,
+   "sandwich": 0.000249,
+   "scrambledegg": 9.6e-05,
+   "tea": 0.000221
+  }
+ },
+ {
+  "tokens": [
+   "n:orange",
+   "v:cut",
+   "v:squeeze"
+  ],
+  "probabilities": {
+   "cereals": 0.000156,
+   "coffee": 0.00025,
+   "friedegg": 0.000205,
+   "juice": 0.997068,
+   "milk": 0.000153,
+   "pancake": 2.8e-05,
+   "salat": 0.000692,
+   "sandwich": 0.000923,
+   "scrambledegg": 0.000204,
+   "tea": 0.000322
+  }
+ },
+ {
+  "tokens": [
+   "n:dough",
+   "n:egg",
+   "n:flour",
+   "n:milk",
+   "n:pan",
+   "n:pancake",
+   "v:butter",
+   "v:crack",
+   "v:fry",
+   "v:pour",
+   "v:spoon",
+   "v:stir"
+  ],
+  "probabilities": {
+   "cereals": 0.0,
+   "coffee": 0.0,
+   "friedegg": 0.000137,
+   "juice": 0.0,
+   "milk": 1.7e-05,
+   "pancake": 0.999831,
+   "salat": 0.0,
+   "sandwich": 0.0,
+   "scrambledegg": 1.4e-05,
+   "tea": 0.0
+  }
+ },
+ {
+  "tokens": [
+   "n:bowl",
+   "n:cereal",
+   "n:milk",
+   "v:pour",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.999778,
+   "coffee": 2.3e-05,
+   "friedegg": 1e-06,
+   "juice": 5e-06,
+   "milk": 0.000152,
+   "pancake": 5e-06,
+   "salat": 1.4e-05,
+   "sandwich": 4e-06,
+   "scrambledegg": 1.2e-05,
+   "tea": 6e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:cup",
+   "n:milk",
+   "n:powder",
+   "v:pour",
+   "v:spoon",
+   "v:stir",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 2e-05,
+   "coffee": 0.000103,
+   "friedegg": 0.0,
+   "juice": 2e-06,
+   "milk": 0.999828,
+   "pancake": 2e-05,
+   "salat": 2e-06,
+   "sandwich": 1e-06,
+   "scrambledegg": 8e-06,
+   "tea": 1.7e-05
+  }
+ },
+ {
+  "tokens": [
+   "n:cup",
+   "n:powder",
+   "v:spoon",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.000348,
+   "coffee": 0.00537,
+   "friedegg": 0.000169,
+   "juice": 0.000223,
+   "milk": 0.98744,
+   "pancake": 0.000102,
+   "salat": 0.000252,
+   "sandwich": 0.000278,
+   "scrambledegg": 0.000213,
+   "tea": 0.005605
+  }
+ },
+ {
+  "tokens": [
+   "n:dough",
+   "n:egg",
+   "n:flour",
+   "n:milk",
+   "n:pan",
+   "v:butter",
+   "v:crack",
+   "v:pour",
+   "v:spoon",
+   "v:stir"
+  ],
+  "probabilities": {
+   "cereals": 1e-06,
+   "coffee": 1e-06,
+   "friedegg": 8e-06,
+   "juice": 0.0,
+   "milk": 3.1e-05,
+   "pancake": 0.999732,
+   "salat": 0.0,
+   "sandwich": 0.0,
+   "scrambledegg": 0.000227,
+   "tea": 0.0
+  }
+ },
+ {
+  "tokens": [
+   "n:bowl",
+   "n:dough",
+   "n:egg",
+   "n:flour",
+   "n:milk",
+   "n:pan",
+   "n:pancake",
+   "v:butter",
+   "v:crack",
+   "v:fry",
+   "v:pour",
+   "v:spoon",
+   "v:stir",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 3.1e-05,
+   "coffee": 1e-06,
+   "friedegg": 3.7e-05,
+   "juice": 0.0,
+   "milk": 3e-05,
+   "pancake": 0.999822,
+   "salat": 1e-06,
+   "sandwich": 0.0,
+   "scrambledegg": 7.8e-05,
+   "tea": 0.0
+  }
+ },
+ {
+  "tokens": [
+   "n:bun",
+   "n:butter",
+   "n:knife",
+   "n:topping",
+   "v:cut",
+   "v:put",
+   "v:smear",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 4e-06,
+   "coffee": 6e-06,
+   "friedegg": 2e-06,
+   "juice": 1.3e-05,
+   "milk": 3e-06,
+   "pancake": 0.0,
+   "salat": 2.4e-05,
+   "sandwich": 0.999936,
+   "scrambledegg": 6e-06,
+   "tea": 5e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:coffee",
+   "v:pour"
+  ],
+  "probabilities": {
+   "cereals": 0.000942,
+   "coffee": 0.995812,
+   "friedegg": 0.000496,
+   "juice": 0.000256,
+   "milk": 0.000196,
+   "pancake": 6.2e-05,
+   "salat": 0.000224,
+   "sandwich": 0.000327,
+   "scrambledegg": 0.000532,
+   "tea": 0.001153
+  }
+ },
+ {
+  "tokens": [
+   "n:bun",
+   "n:topping",
+   "v:cut",
+   "v:put"
+  ],
+  "probabilities": {
+   "cereals": 0.000245,
+   "coffee": 0.000467,
+   "friedegg": 0.000265,
+   "juice": 0.000749,
+   "milk": 0.000285,
+   "pancake": 5.2e-05,
+   "salat": 0.001965,
+   "sandwich": 0.994845,
+   "scrambledegg": 0.000524,
+   "tea": 0.000603
+  }
+ },
+ {
+  "tokens": [
+   "n:glass",
+   "n:orange",
+   "n:plate",
+   "n:squeezer",
+   "v:cut",
+   "v:squeeze",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 4.6e-05,
+   "coffee": 5.1e-05,
+   "friedegg": 7.1e-05,
+   "juice": 0.999369,
+   "milk": 3e-05,
+   "pancake": 2e-06,
+   "salat": 0.000191,
+   "sandwich": 0.000147,
+   "scrambledegg": 3.9e-05,
+   "tea": 5.3e-05
+  }
+ },
+ {
+  "tokens": [
+   "n:glass",
+   "n:juice",
+   "n:knife",
+   "n:orange",
+   "n:plate",
+   "n:squeezer",
+   "v:cut",
+   "v:pour",
+   "v:squeeze",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 3.3e-05,
+   "coffee": 2.8e-05,
+   "friedegg": 2.3e-05,
+   "juice": 0.999731,
+   "milk": 5.7e-05,
+   "pancake": 1e-06,
+   "salat": 5e-05,
+   "sandwich": 4.3e-05,
+   "scrambledegg": 1.1e-05,
+   "tea": 2.1e-05
+  }
+ },
+ {
+  "tokens": [
+   "n:bowl",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.82392,
+   "coffee": 0.027632,
+   "friedegg": 0.002275,
+   "juice": 0.007076,
+   "milk": 0.010534,
+   "pancake": 0.00055,
+   "salat": 0.027924,
+   "sandwich": 0.010486,
+   "scrambledegg": 0.053671,
+   "tea": 0.035931
+  }
+ },
+ {
+  "tokens": [
+   "n:milk",
+   "n:powder",
+   "v:pour",
+   "v:spoon"
+  ],
+  "probabilities": {
+   "cereals": 5e-05,
+   "coffee": 1.9e-05,
+   "friedegg": 4e-06,
+   "juice": 6e-06,
+   "milk": 0.999854,
+   "pancake": 5.1e-05,
+   "salat": 5e-06,
+   "sandwich": 6e-06,
+   "scrambledegg": 3e-06,
+   "tea": 4e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:bowl",
+   "n:fruit",
+   "n:knife",
+   "n:plate",
+   "v:cut",
+   "v:peel",
+   "v:put",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 8.7e-05,
+   "coffee": 9e-06,
+   "friedegg": 3e-06,
+   "juice": 5.8e-05,
+   "milk": 7e-06,
+   "pancake": 1e-06,
+   "salat": 0.999688,
+   "sandwich": 0.00011,
+   "scrambledegg": 3e-05,
+   "tea": 7e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:bowl",
+   "n:cereal",
+   "n:milk",
+   "v:pour",
+   "v:stir",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.999773,
+   "coffee": 1.9e-05,
+   "friedegg": 0.0,
+   "juice": 4e-06,
+   "milk": 6.6e-05,
+   "pancake": 7e-06,
+   "salat": 1.1e-05,
+   "sandwich": 3e-06,
+   "scrambledegg": 0.000112,
+   "tea": 4e-06
+  }
+ },
+ {
+  "tokens": [
+   "n:egg",
+   "n:pan",
+   "v:butter",
+   "v:crack"
+  ],
+  "probabilities": {
+   "cereals": 0.000124,
+   "coffee": 0.000194,
+   "friedegg": 0.529744,
+   "juice": 0.000173,
+   "milk": 5.2e-05,
+   "pancake": 0.049162,
+   "salat": 0.000181,
+   "sandwich": 0.000244,
+   "scrambledegg": 0.419985,
+   "tea": 0.000142
+  }
+ },
+ {
+  "tokens": [
+   "n:coffee",
+   "n:cup",
+   "n:milk",
+   "v:pour",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 0.000106,
+   "coffee": 0.997308,
+   "friedegg": 1.1e-05,
+   "juice": 1.7e-05,
+   "milk": 0.002165,
+   "pancake": 1.6e-05,
+   "salat": 1.4e-05,
+   "sandwich": 1.4e-05,
+   "scrambledegg": 1.1e-05,
+   "tea": 0.000338
+  }
+ },
+ {
+  "tokens": [
+   "n:dough",
+   "n:egg",
+   "n:flour",
+   "n:milk",
+   "n:pan",
+   "n:pancake",
+   "n:plate",
+   "v:butter",
+   "v:crack",
+   "v:fry",
+   "v:pour",
+   "v:spoon",
+   "v:stir",
+   "v:take"
+  ],
+  "probabilities": {
+   "cereals": 2e-06,
+   "coffee": 1e-06,
+   "friedegg": 0.000574,
+   "juice": 1e-06,
+   "milk": 4.2e-05,
+   "pancake": 0.999347,
+   "salat": 0.0,
+   "sandwich": 0.0,
+   "scrambledegg": 3.3e-05,
+   "tea": 0.0
+  }
+ }
+]

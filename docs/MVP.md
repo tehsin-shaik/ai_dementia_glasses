@@ -180,6 +180,10 @@ This prototype has no global search, stranger or public-figure identification, i
 
 The intent of a question (object location, recent or time-anchored activity, today's recall, schedule, person, or unknown) is read by a small learned classifier (`apps/api/app/intent_model.py`, trained in `research/retrieval`, numbers in `docs/EVALUATION.md`) instead of keyword rules, so ordinary rewordings in English and Arabic reach the right retrieval. Deterministic checks stay in front of it: advice, future and yes/no questions are never recall, activity questions must be about the wearer, and clock times are parsed by rules. The classifier never produces an answer; every answer still comes only from the wearer's stored records, and an intent with no supporting record is answered with unknown. `MEMORYCUE_INTENT=rules` switches back to the original rules for comparison.
 
+## Activity Events
+
+Observations are grouped into an activity event by a small learned scorer (`apps/api/app/activity_model.py`, trained in `research/events` on the Breakfast Actions labels, numbers in `docs/EVALUATION.md`) that names ten everyday kitchen activities from the objects and verbs seen in the last few captures, and abstains when fewer than two things or no clear activity are present. Cue-word rules still cover what it was not trained on (getting ready to leave, general food preparation). Inferred events stay caregiver-review material and never become wearer answers on their own. `MEMORYCUE_ACTIVITY=rules` disables the scorer for comparison.
+
 ## Questions the MVP Must Answer
 
 ### 1. What was I doing?

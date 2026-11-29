@@ -1,0 +1,84 @@
+{
+  "setup": {
+    "recordings": 1712,
+    "vocab": 42,
+    "threshold": 0.6,
+    "split": "4 official participant splits",
+    "model": "logistic regression on binary verb/noun bag"
+  },
+  "by_fraction": {
+    "0.25": {
+      "rules": {
+        "accuracy": 0.4632,
+        "balanced_accuracy": 0.4601,
+        "macro_f1": 0.5863,
+        "abstained": 0.5304,
+        "wrong_when_answered": 0.0137,
+        "n": 1712
+      },
+      "learned": {
+        "accuracy": 0.9019,
+        "balanced_accuracy": 0.9016,
+        "macro_f1": 0.923,
+        "abstained": 0.0526,
+        "wrong_when_answered": 0.0481,
+        "n": 1712
+      }
+    },
+    "0.5": {
+      "rules": {
+        "accuracy": 0.7138,
+        "balanced_accuracy": 0.7068,
+        "macro_f1": 0.7988,
+        "abstained": 0.2862,
+        "wrong_when_answered": 0.0,
+        "n": 1712
+      },
+      "learned": {
+        "accuracy": 0.9895,
+        "balanced_accuracy": 0.9893,
+        "macro_f1": 0.9925,
+        "abstained": 0.0064,
+        "wrong_when_answered": 0.0041,
+        "n": 1712
+      }
+    },
+    "0.75": {
+      "rules": {
+        "accuracy": 0.8546,
+        "balanced_accuracy": 0.848,
+        "macro_f1": 0.8992,
+        "abstained": 0.1454,
+        "wrong_when_answered": 0.0,
+        "n": 1712
+      },
+      "learned": {
+        "accuracy": 0.9988,
+        "balanced_accuracy": 0.9988,
+        "macro_f1": 0.9991,
+        "abstained": 0.0006,
+        "wrong_when_answered": 0.0006,
+        "n": 1712
+      }
+    },
+    "1.0": {
+      "rules": {
+        "accuracy": 0.8937,
+        "balanced_accuracy": 0.8892,
+        "macro_f1": 0.9236,
+        "abstained": 0.1063,
+        "wrong_when_answered": 0.0,
+        "n": 1712
+      },
+      "learned": {
+        "accuracy": 0.9994,
+        "balanced_accuracy": 0.9994,
+        "macro_f1": 0.9997,
+        "abstained": 0.0006,
+        "wrong_when_answered": 0.0,
+        "n": 1712
+      }
+    }
+  },
+  "export": "/home/ubuntu/repos/ai-dementia-glasses/apps/api/app/activity_model.json"
+}

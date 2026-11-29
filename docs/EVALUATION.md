@@ -97,3 +97,34 @@ pip install -r requirements.txt            # plus the API's requirements
 python train_intent.py --export            # results/intent_metrics.json, apps/api/app/intent_model.json
 python benchmark_query.py                  # results/query_metrics.json
 ```
+
+## Activity events (Observation → Event)
+
+**Question.** When a few captures in a row show a bowl, cereal and milk, the memory layer should record one activity event ("Preparing cereal") rather than a list of objects. Rules did this with hand-picked cue words and a minimum count. Can a learned scorer name everyday activities earlier and more often, without naming them when the evidence is thin?
+
+**Data.** Breakfast Actions (Kuehne et al., 2014): 1,712 recordings of 52 people preparing ten breakfast dishes, annotated with 48 fine-grained actions ("take bowl", "pour milk"). Only the text labels are used, never video. Each action is split into a verb and the nouns it names, which is the shape of what a vision model reports about a capture (objects, and what is being done with them). A sample is the set of verbs and nouns seen in the first 25 %, 50 %, 75 % or 100 % of a recording. Splits are the dataset's four official participant splits, so nobody is in both train and test.
+
+**Model.** Logistic regression on a binary bag of 42 verb/noun tokens; the top activity must reach 0.6 probability and at least two distinct tokens must be present, otherwise the scorer abstains. The baseline is the cue-word rule style used in `apps/api/app/event_service.py`: two matching cues from the activity's list, and a unique best match. Weights are exported to `apps/api/app/activity_model.json` (5 KB) and run in plain Python (`apps/api/app/activity_model.py`, parity with scikit-learn checked to 1e-4 on 43 windows).
+
+**Held-out results (1,712 recordings, participant splits).**
+
+| portion of the activity seen | rules: accuracy | rules: abstained | rules: wrong when it answered | learned: accuracy | learned: abstained | learned: wrong when it answered |
+|---|---|---|---|---|---|---|
+| first 25 % | 0.463 | 53.0 % | 1.4 % | 0.902 | 5.3 % | 4.8 % |
+| first 50 % | 0.714 | 28.6 % | 0.0 % | 0.990 | 0.6 % | 0.4 % |
+| first 75 % | 0.855 | 14.5 % | 0.0 % | 0.999 | 0.1 % | 0.1 % |
+| whole recording | 0.894 | 10.6 % | 0.0 % | 0.999 | 0.1 % | 0.0 % |
+
+The learned scorer recognises the activity from a quarter of it in 90 % of recordings where the rules stay silent half the time; by the midpoint it is right 99 % of the time. The cost is 4.8 % wrong early answers, which is why the shipped event carries the model's confidence (capped at 0.9), is labelled `model:<activity>` in the caregiver review, and, like every inferred event, is never spoken to the wearer until a caregiver has reviewed it.
+
+**In the product.** `activity_events` asks the learned scorer first over the current observation window (descriptions, activities and detected object names, mapped through a short synonym list such as mug → cup, kettle → water). When it abstains, the cue-word rules still cover what it was not trained on (getting ready to leave, generic food preparation). `MEMORYCUE_ACTIVITY=rules` disables the scorer for comparison.
+
+**What this does not show.** Breakfast Actions is a kitchen dataset of healthy adults filmed from fixed cameras, and the scorer sees its ground-truth action labels, not the noisier output of a vision model on a glasses capture; ten dishes is not daily life. The numbers measure how well a bag of seen objects and verbs identifies an activity, which is the step the rules were doing, not how well the vision layer sees those objects.
+
+**Reproduce.**
+
+```bash
+cd research/events
+pip install -r requirements.txt
+BREAKFAST_ROOT=/path/to/breakfast python train.py --export   # results/metrics.json, apps/api/app/activity_model.json
+```

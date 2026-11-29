@@ -5,13 +5,15 @@ person, a stated location, or several matching cue words), and every event
 records its confidence and the rule that produced it.
 """
 
+import os
+import re
 from dataclasses import dataclass
 from datetime import datetime, time, timedelta
-import re
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from . import activity_model
 from .models import Event, EventObservation, Observation
 
 CONTEXT_WINDOW = timedelta(minutes=30)
@@ -219,8 +221,59 @@ def observed_events(db: Session, observation: Observation, context: list[Observa
     return events
 
 
+def learned_activity(window: list[Observation]) -> tuple[str, str, float, list[Observation]] | None:
+    """Ask the learned scorer (activity_model.py) which activity the window supports."""
+
+    if os.environ.get("MEMORYCUE_ACTIVITY") == "rules":
+        return None
+    texts = [text for item in window for text in (item.description, item.activity, *_object_names(item))]
+    result = activity_model.classify(activity_model.tokens(texts))
+    if result is None:
+        return None
+    supporting = [item for item in window if activity_model.tokens([item.description, item.activity, *_object_names(item)])]
+    return (*result, supporting)
+
+
+def _object_names(observation: Observation) -> list[str]:
+    return [str(entry.get("name") or "") for entry in observation.detected_objects or []]
+
+
+def _attach_or_create(db, observation, inference, title, description, confidence, supporting) -> list[Event]:
+    existing = db.scalar(
+        select(Event).where(
+            Event.user_id == observation.user_id,
+            Event.inference == inference,
+            Event.start_time >= observation.timestamp - CONTEXT_WINDOW,
+            Event.start_time <= observation.timestamp,
+        )
+        .order_by(Event.start_time.desc(), Event.id.desc())
+        .limit(1)
+    )
+    if existing is not None:
+        existing.end_time = max(existing.end_time or existing.start_time, observation.timestamp)
+        db.add(EventObservation(event_id=existing.id, observation_id=observation.id))
+        db.flush()
+        return [existing]
+    event = _new_event(
+        observation, event_type="activity", title=title, description=description, confidence=confidence, inference=inference
+    )
+    event.start_time = supporting[0].timestamp
+    event.end_time = observation.timestamp if observation.timestamp != supporting[0].timestamp else None
+    return [link(db, event, supporting)]
+
+
 def activity_events(db: Session, observation: Observation, context: list[Observation]) -> list[Event]:
-    """At most one themed activity, only when several cue words agree."""
+    """At most one themed activity: the learned scorer first, then the cue-word rules it does not cover."""
+
+    learned = learned_activity([*context, observation])
+    if learned is not None:
+        key, title, confidence, supporting = learned
+        seen = sorted(t.split(":", 1)[1] for t in activity_model.tokens(
+            [text for item in supporting for text in (item.description, item.activity, *_object_names(item))]
+        ))
+        return _attach_or_create(
+            db, observation, f"model:{key}", title, f"Inferred from: {', '.join(seen)}.", round(min(0.9, confidence), 2), supporting
+        )
 
     window = [*context, observation]
     cues: set[str] = set()
@@ -234,34 +287,16 @@ def activity_events(db: Session, observation: Observation, context: list[Observa
         matched = cues & rule.cues
         if len(matched) < rule.min_cues:
             continue
-        existing = db.scalar(
-            select(Event).where(
-                Event.user_id == observation.user_id,
-                Event.inference == f"rule:{rule.name}",
-                Event.start_time >= observation.timestamp - CONTEXT_WINDOW,
-                Event.start_time <= observation.timestamp,
-            )
-            .order_by(Event.start_time.desc(), Event.id.desc())
-            .limit(1)
-        )
-        if existing is not None:
-            existing.end_time = max(existing.end_time or existing.start_time, observation.timestamp)
-            db.add(EventObservation(event_id=existing.id, observation_id=observation.id))
-            db.flush()
-            return [existing]
         supporting = [item for item in window if _cue_words(item) & rule.cues]
-        start = supporting[0]
-        event = _new_event(
+        return _attach_or_create(
+            db,
             observation,
-            event_type="activity",
-            title=rule.title,
-            description=f"Inferred from: {', '.join(sorted(matched))}.",
-            confidence=min(0.8, 0.4 + 0.1 * len(matched)),
-            inference=f"rule:{rule.name}",
+            f"rule:{rule.name}",
+            rule.title,
+            f"Inferred from: {', '.join(sorted(matched))}.",
+            min(0.8, 0.4 + 0.1 * len(matched)),
+            supporting,
         )
-        event.start_time = start.timestamp
-        event.end_time = observation.timestamp if observation.timestamp != start.timestamp else None
-        return [link(db, event, supporting)]
     return []
 
 
