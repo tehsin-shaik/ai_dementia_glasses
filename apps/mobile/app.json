@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "MemoryCue",
+    "slug": "memorycue",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ai.memorycue.mobile"
+    },
+    "android": {
+      "package": "ai.memorycue.mobile"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-router"
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "MemoryCue uses the camera only when you press Who is this? or What is this?"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "MemoryCue uses your location to tell you when you leave a safe place your caregiver set."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "MemoryCue uses motion sensors to notice long stillness or sudden movement."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": []
+        }
+      ]
+    ],
+    "scheme": "memorycue"
+  }
+}

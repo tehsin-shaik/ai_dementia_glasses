@@ -31,6 +31,10 @@ The prototype has five focused surfaces:
 
 The product page is the natural starting point. The wearer app brings the camera, optional AI suggestions, review-and-save flow, supported questions, and opt-in person checks together. The caregiver page stores linked-profile setup, while the demo workspace keeps profile switching and response diagnostics available for local development.
 
+
+## Phone app
+
+`apps/mobile` is an Expo app for the wearer (Ask, See, Today, Call, Safe, Me) that runs on an iPhone or Android phone through Expo Go against the same API; see `apps/mobile/README.md`. It is where the phone-only modules live: camera zoom and QR scanning, spoken answers, reminder notifications, dialling, GPS safe place, motion sensors, and the simulated vitals card.
 ## The Idea
 
 Memory loss can make ordinary daily situations unexpectedly difficult.

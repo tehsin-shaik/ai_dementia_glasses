@@ -164,6 +164,10 @@ Schedule items already produce a *Coming up* cue shortly before their time. When
 
 People in the caregiver **People** section may have an optional phone number (`phone`, digits with `+ ( ) - .` and spaces). `GET /api/contacts` lists the selected profile's people that have one; `/app` renders them under **Call a loved one** as `tel:` links, so on a phone one tap opens the dialler with the caregiver-entered number. No call is placed from the browser itself and no number is inferred. The section is hidden when the *Calls to loved ones* module is off.
 
+## Phone App (Expo)
+
+`apps/mobile` is an Expo / React Native client for the wearer that uses the same API and the same identity header as the web app. It exists because the modules that need a phone cannot run in a laptop browser: camera with QR scanning and zoom (`See`), spoken answers (`Ask`), due-reminder sound, vibration and notification (`Today`), one-tap dialling (`Call`), GPS distance from a safe place kept only on the phone, a rule-based activity reading from the accelerometer, and a clearly labelled simulated vitals card (`Safe`). Tabs for modules the caregiver switched off are hidden. The app saves nothing new on its own; every answer comes from `/api/query`, `/api/face/recognize`, `/api/objects/scan`, `/api/cues` and `/api/contacts`. The activity reading is a threshold on acceleration, not a trained model and not fall detection.
+
 ## Approved Known-Person Recognition
 
 Stage 7 adds opt-in recognition for people already present in a patient's caregiver-managed `Person` records. A caregiver with `manage_people` permission uploads a reference image containing exactly one face. The local API converts it to a pretrained dlib 128-dimensional ResNet embedding through the `dlib-bin` runtime and `face-recognition-models` package, then stores only that derived embedding in a patient-scoped enrollment row.
