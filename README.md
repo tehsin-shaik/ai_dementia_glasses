@@ -1,10 +1,32 @@
-# MemoryCue
+<p align="center">
+  <img src="docs/images/memorycue-ad.gif" alt="MemoryCue: a pair of smart glasses on a table; the lens lights up with the question “Where did I leave my keys?” and answers “Your keys are on the kitchen counter.”" width="960">
+</p>
 
-> A browser-based research prototype exploring AI-assisted memory support for people experiencing memory loss and the caregivers who support them.
+<h1 align="center">MemoryCue</h1>
 
-MemoryCue is an experimental software prototype for capturing, saving, and retrieving everyday context. It explores how this experience could later extend to AI-assisted smart glasses; no physical MemoryCue glasses are available today.
+<p align="center">
+  <strong>Hands-free memory support for everyday independence, built to answer only from what it has actually seen.</strong><br>
+  <a href="https://ai-dementia-glasses.vercel.app">Live demo</a> ·
+  <a href="apps/mobile/README.md">Phone app</a> ·
+  <a href="docs/MVP.md">What it does</a> ·
+  <a href="docs/MEMORY_ARCHITECTURE.md">How memory is layered</a>
+</p>
 
-**Live demo:** https://ai-dementia-glasses.vercel.app — open **Try MemoryCue** for the wearer view or `/caregiver` for the caregiver portal. No account or API key is needed; the demo profiles and three demo photo scenes are preloaded.
+<p align="center">
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-0f766e">
+  <img alt="Next.js" src="https://img.shields.io/badge/Web-Next.js-111827">
+  <img alt="Expo" src="https://img.shields.io/badge/Phone-Expo%20%2F%20React%20Native-1e293b">
+  <img alt="Languages" src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20AR-334155">
+  <img alt="Status" src="https://img.shields.io/badge/Status-research%20prototype-b45309">
+</p>
+
+<p align="center">
+  <img src="docs/images/app-showcase.png" alt="Three phone screens of the MemoryCue app: Today’s plan, the home screen answering “Where are my keys?” from a saved moment, and the Safe screen with location, activity and a clearly labelled simulated vitals card." width="960">
+</p>
+
+> A research prototype exploring AI-assisted memory support for people experiencing memory loss and the caregivers who support them. No physical MemoryCue glasses exist yet; everything runs in a browser or on a phone against one API. The banner is a concept render; the phone screens are the real app.
+
+**Live demo:** https://ai-dementia-glasses.vercel.app — open **Try MemoryCue** for the wearer view or `/caregiver` for the caregiver portal. No account or API key is needed.
 
 In the current prototype, a person uploads an image or captures one with a browser camera, reviews or edits the details, and chooses what to save. MemoryCue can later retrieve short answers from those saved records and from caregiver-provided people and schedule information.
 
@@ -35,6 +57,7 @@ The product page is the natural starting point. The wearer app brings the camera
 ## Phone app
 
 `apps/mobile` is an Expo app for the wearer (Ask, See, Today, Call, Safe, Me) that runs on an iPhone or Android phone through Expo Go against the same API; see `apps/mobile/README.md`. It is where the phone-only modules live: camera zoom and QR scanning, spoken answers, reminder notifications, dialling, GPS safe place, motion sensors, and the simulated vitals card.
+
 ## The Idea
 
 Memory loss can make ordinary daily situations unexpectedly difficult.
