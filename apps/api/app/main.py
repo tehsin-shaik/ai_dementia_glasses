@@ -1,6 +1,6 @@
 """FastAPI entry point for the MemoryCue vertical slice."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import os
 
 from fastapi import BackgroundTasks, Depends, File, Form, FastAPI, HTTPException, Query, UploadFile
@@ -32,13 +32,14 @@ from .media_storage import (
     store_uploaded_image,
 )
 from .memory_service import save_reviewed_moment
-from .models import MediaBlob, Memory, MemoryObservation, Observation, Person, User
+from .models import MediaBlob, Memory, MemoryObservation, Observation, Person, ScheduleItem, User
 from .observation_service import ObservationValidationError
 from .query_service import answer_question
 from .rewind_service import DEFAULT_WINDOW_MINUTES, build_rewind
 from .runtime import allowed_origins, seed_if_empty
 from .schemas import (
     ContactResponse,
+    ScheduleResponse,
     ModuleResponse,
     ObjectScanRequest,
     ObjectScanResponse,
@@ -97,6 +98,28 @@ def query(
     current_user: User = Depends(get_current_user),
 ) -> QueryResponse:
     return answer_question(db, current_user.id, request.question, request.language)
+
+
+@app.get("/api/schedule", response_model=list[ScheduleResponse])
+def list_today_schedule(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[ScheduleResponse]:
+    """The wearer's own caregiver-set items for today, for the phone's Today plan."""
+
+    today = datetime.now().date()
+    start = datetime.combine(today, datetime.min.time())
+    end = start + timedelta(days=1)
+    items = db.scalars(
+        select(ScheduleItem)
+        .where(
+            ScheduleItem.user_id == current_user.id,
+            ScheduleItem.scheduled_at >= start,
+            ScheduleItem.scheduled_at < end,
+        )
+        .order_by(ScheduleItem.scheduled_at, ScheduleItem.id)
+    )
+    return [ScheduleResponse(id=item.id, title=item.title, scheduled_at=item.scheduled_at) for item in items]
 
 
 @app.get("/api/contacts", response_model=list[ContactResponse])

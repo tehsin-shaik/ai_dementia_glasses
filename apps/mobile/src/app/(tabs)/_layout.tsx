@@ -1,15 +1,16 @@
 import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../../lib/theme";
 import { useSession } from "../../lib/session";
+import { fonts } from "../../lib/fonts";
 
-const TABS: { name: string; title: string; icon: string; module?: string }[] = [
-  { name: "index", title: "Ask", icon: "?" },
-  { name: "see", title: "See", icon: "◉", module: "recognition" },
-  { name: "today", title: "Today", icon: "◷", module: "reminders" },
-  { name: "call", title: "Call", icon: "☏", module: "calls" },
-  { name: "safe", title: "Safe", icon: "⌂" },
-  { name: "me", title: "Me", icon: "☺" },
+const TABS: { name: string; title: string; icon: keyof typeof Ionicons.glyphMap; module?: string }[] = [
+  { name: "index", title: "Home", icon: "home" },
+  { name: "see", title: "See", icon: "camera", module: "recognition" },
+  { name: "today", title: "Today", icon: "calendar", module: "reminders" },
+  { name: "call", title: "Call", icon: "call", module: "calls" },
+  { name: "safe", title: "Safe", icon: "shield-checkmark" },
+  { name: "me", title: "Me", icon: "person-circle" },
 ];
 
 export default function TabsLayout() {
@@ -18,10 +19,10 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.accent,
+        tabBarActiveTintColor: colors.accentDeep,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 13, fontWeight: "600" },
-        tabBarStyle: { height: 72, paddingTop: 8, paddingBottom: 12 },
+        tabBarLabelStyle: { fontSize: 12, fontFamily: fonts.bold },
+        tabBarStyle: { height: 76, paddingTop: 8, paddingBottom: 14, borderTopWidth: 0, backgroundColor: "#fff" },
       }}
     >
       {TABS.map((tab) => (
@@ -31,7 +32,9 @@ export default function TabsLayout() {
           options={{
             title: tab.title,
             href: tab.module && !moduleOn(tab.module) ? null : undefined,
-            tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 22 }}>{tab.icon}</Text>,
+            tabBarIcon: ({ color, focused }) => (
+              <Ionicons name={focused ? tab.icon : (`${tab.icon}-outline` as keyof typeof Ionicons.glyphMap)} size={24} color={typeof color === "string" ? color : colors.muted} />
+            ),
           }}
         />
       ))}

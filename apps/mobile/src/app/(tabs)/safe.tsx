@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { Accelerometer } from "expo-sensors";
 import { BigButton } from "../../components/BigButton";
 import { Screen } from "../../components/Screen";
 import { useSession } from "../../lib/session";
-import { ui } from "../../lib/theme";
+import { colors, ui } from "../../lib/theme";
+import { fonts } from "../../lib/fonts";
 
 type Fix = { latitude: number; longitude: number; accuracy: number | null; at: Date };
 
@@ -120,7 +122,19 @@ export default function SafeScreen() {
       {moduleOn("vitals") && (
         <View style={ui.card}>
           <Text style={ui.simulated}>Vital signs · simulated companion device</Text>
-          <Text style={ui.body}>Heart rate {simulatedHeartRate} bpm · Temperature {simulatedTemperature} °C · Sleep 7 h 10 min</Text>
+          <View style={{ flexDirection: "row", gap: 10 }}>
+            {[
+              { icon: "heart" as const, value: `${simulatedHeartRate}`, unit: "bpm", label: "Heart rate", tint: "#fee2e2", color: "#dc2626" },
+              { icon: "thermometer" as const, value: simulatedTemperature, unit: "°C", label: "Temp.", tint: "#ffedd5", color: "#ea580c" },
+              { icon: "moon" as const, value: "7h 10", unit: "min", label: "Sleep", tint: "#e0e7ff", color: "#4f46e5" },
+            ].map((stat) => (
+              <View key={stat.label} style={{ flex: 1, borderRadius: 18, backgroundColor: stat.tint, padding: 12, gap: 6 }}>
+                <Ionicons name={stat.icon} size={20} color={stat.color} />
+                <Text style={{ fontSize: 22, fontFamily: fonts.bold, color: colors.text }}>{stat.value} <Text style={{ fontSize: 13, color: colors.muted, fontFamily: fonts.regular }}>{stat.unit}</Text></Text>
+                <Text style={{ fontSize: 13, color: colors.muted, fontFamily: fonts.regular }}>{stat.label}</Text>
+              </View>
+            ))}
+          </View>
           <Text style={ui.muted}>These numbers are made up by the prototype. No sensor is connected and nothing here is medical monitoring.</Text>
         </View>
       )}

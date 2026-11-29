@@ -44,7 +44,9 @@
         {
           "sounds": []
         }
-      ]
+      ],
+      "expo-font",
+      "expo-splash-screen"
     ],
     "scheme": "memorycue"
   }

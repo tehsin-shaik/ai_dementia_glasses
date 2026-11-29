@@ -2699,3 +2699,21 @@ def test_contacts_list_only_people_with_a_valid_phone_in_the_wearers_profile(cli
     assert cleared.status_code == 200
     assert cleared.json()["phone"] is None
     assert len(client.get("/api/contacts", headers=user_headers(1)).json()) == 1
+
+
+def test_schedule_lists_only_todays_items_for_the_wearer(client: TestClient) -> None:
+    seed(client)
+    today = client.get("/api/schedule", headers=user_headers(1)).json()
+    assert today, "the seeded profile has items today"
+    assert all(item["scheduled_at"][:10] == datetime.now().date().isoformat() for item in today)
+    assert [item["scheduled_at"] for item in today] == sorted(item["scheduled_at"] for item in today)
+
+    tomorrow = datetime.combine(datetime.now().date() + timedelta(days=1), datetime.min.time()) + timedelta(hours=9)
+    created = client.post(
+        "/api/caregiver/patients/1/schedule",
+        headers=caregiver_headers(1),
+        json={"title": "Dentist", "scheduled_at": tomorrow.isoformat()},
+    )
+    assert created.status_code == 201
+    assert "Dentist" not in [item["title"] for item in client.get("/api/schedule", headers=user_headers(1)).json()]
+    assert "Dentist" not in [item["title"] for item in client.get("/api/schedule", headers=user_headers(2)).json()]

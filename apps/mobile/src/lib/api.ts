@@ -47,3 +47,4 @@ export type Contact = { id: number; name: string; relationship: string; phone: s
 export type ProactiveCue = { id: string; type: string; title: string; message: string; priority: number; source_ids: string[]; expires_at: string | null };
 export type RecognitionResponse = { recognized: boolean; answer: string; name?: string | null; relationship?: string | null };
 export type ObjectScanResponse = { recognized: boolean; answer: string };
+export type ScheduleItem = { id: number; title: string; scheduled_at: string };
