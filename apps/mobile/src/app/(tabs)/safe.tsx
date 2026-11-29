@@ -6,6 +6,7 @@ import { Accelerometer } from "expo-sensors";
 import { BigButton } from "../../components/BigButton";
 import { Screen } from "../../components/Screen";
 import { useSession } from "../../lib/session";
+import { predictActivity, SAMPLE_HZ, WINDOW_SAMPLES, type ActivityClass } from "../../lib/motionModel";
 import { colors, ui } from "../../lib/theme";
 import { fonts } from "../../lib/fonts";
 
@@ -20,17 +21,25 @@ function distanceMetres(a: { latitude: number; longitude: number }, b: { latitud
   return 2 * r * Math.asin(Math.sqrt(h));
 }
 
-/** Activity from phone acceleration: a rule-based baseline, not a trained model and not fall detection. */
-function describeMotion(magnitudes: number[]): { label: string; note: string } {
-  if (magnitudes.length < 10) return { label: "Listening…", note: "Collecting a few seconds of movement." };
-  const mean = magnitudes.reduce((sum, value) => sum + value, 0) / magnitudes.length;
-  const variance = magnitudes.reduce((sum, value) => sum + (value - mean) ** 2, 0) / magnitudes.length;
-  const spread = Math.sqrt(variance);
-  const peak = Math.max(...magnitudes);
-  if (peak > 2.5) return { label: "Sudden movement", note: "A sharp jolt was noticed. If you fell, please call someone." };
-  if (spread < 0.03) return { label: "Still", note: "Little movement for a while." };
-  if (spread < 0.25) return { label: "Light movement", note: "Sitting or standing with small movements." };
-  return { label: "Walking", note: "Steady movement." };
+/**
+ * Activity from phone acceleration: the classifier trained in research/motion (see docs/EVALUATION.md)
+ * describes movement in words; a separate threshold notes a sharp jolt. Neither is fall detection.
+ */
+const ACTIVITY_WORDS: Record<ActivityClass, { label: string; note: string }> = {
+  still: { label: "Still", note: "Sitting, standing or lying with little movement." },
+  walking: { label: "Walking", note: "Steady walking." },
+  stairs: { label: "On stairs", note: "Movement that looks like going up or down stairs." },
+  vigorous: { label: "Moving fast", note: "Jogging or hurried movement." },
+};
+
+type MotionReading = { label: string; note: string; confidence: number | null };
+
+function describeMotion(window: number[][]): MotionReading {
+  if (window.length < WINDOW_SAMPLES) return { label: "Listening…", note: "Collecting a few seconds of movement.", confidence: null };
+  const peak = Math.max(...window.map(([x, y, z]) => Math.sqrt(x * x + y * y + z * z)));
+  if (peak > 2.5) return { label: "Sudden movement", note: "A sharp jolt was noticed. If you fell, please call someone.", confidence: null };
+  const prediction = predictActivity(window);
+  return { ...ACTIVITY_WORDS[prediction.label], confidence: prediction.probabilities[prediction.label] };
 }
 
 export default function SafeScreen() {
@@ -38,8 +47,9 @@ export default function SafeScreen() {
   const [fix, setFix] = useState<Fix | null>(null);
   const [home, setHome] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
-  const [motion, setMotion] = useState(describeMotion([]));
-  const samples = useRef<number[]>([]);
+  const [motion, setMotion] = useState<MotionReading>(describeMotion([]));
+  const samples = useRef<number[][]>([]);
+  const sinceLastRun = useRef(0);
   const [vitalsTick, setVitalsTick] = useState(0);
 
   useEffect(() => {
@@ -60,11 +70,14 @@ export default function SafeScreen() {
 
   useEffect(() => {
     if (!moduleOn("motion") || Platform.OS === "web") return;
-    Accelerometer.setUpdateInterval(200);
+    Accelerometer.setUpdateInterval(1000 / SAMPLE_HZ);
     const subscription = Accelerometer.addListener(({ x, y, z }) => {
-      const magnitude = Math.sqrt(x * x + y * y + z * z);
-      samples.current = [...samples.current.slice(-49), magnitude];
-      setMotion(describeMotion(samples.current));
+      samples.current = [...samples.current.slice(-(WINDOW_SAMPLES - 1)), [x, y, z]];
+      sinceLastRun.current += 1;
+      if (sinceLastRun.current >= WINDOW_SAMPLES / 2) {
+        sinceLastRun.current = 0;
+        setMotion(describeMotion(samples.current));
+      }
     });
     return () => subscription.remove();
   }, [moduleOn]);
@@ -113,10 +126,10 @@ export default function SafeScreen() {
           ) : (
             <>
               <Text style={ui.answer}>{motion.label}</Text>
-              <Text style={ui.muted}>{motion.note}</Text>
+              <Text style={ui.muted}>{motion.note}{motion.confidence !== null ? ` (${Math.round(motion.confidence * 100)}% sure)` : ""}</Text>
             </>
           )}
-          <Text style={ui.muted}>A simple rule on acceleration, not a trained model and not fall detection.</Text>
+          <Text style={ui.muted}>A small model trained on public phone-accelerometer data (93% on held-out people, about 75–79% when the phone is worn somewhere new) names the movement; a separate threshold notes jolts. Not fall detection.</Text>
         </View>
       )}
       {moduleOn("vitals") && (

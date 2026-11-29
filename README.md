@@ -9,7 +9,8 @@
   <a href="https://ai-dementia-glasses.vercel.app">Live demo</a> ·
   <a href="apps/mobile/README.md">Phone app</a> ·
   <a href="docs/MVP.md">What it does</a> ·
-  <a href="docs/MEMORY_ARCHITECTURE.md">How memory is layered</a>
+  <a href="docs/MEMORY_ARCHITECTURE.md">How memory is layered</a> ·
+  <a href="docs/EVALUATION.md">Evaluation</a>
 </p>
 
 <p align="center">

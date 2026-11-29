@@ -1,0 +1,3 @@
+results/*.png
+results/parity_fixture.json
+__pycache__/

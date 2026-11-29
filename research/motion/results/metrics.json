@@ -1,0 +1,104 @@
+{
+  "features": [
+    "mag_mean",
+    "mag_std",
+    "mag_min",
+    "mag_max",
+    "mag_range",
+    "mag_iqr",
+    "mag_rms_detrended",
+    "mag_zero_crossings",
+    "mag_dominant_hz",
+    "mag_band_0_3hz",
+    "mag_band_3_8hz",
+    "axis_std_mean",
+    "axis_std_max",
+    "jerk_rms",
+    "vert_std",
+    "vert_range",
+    "vert_rms_detrended",
+    "horiz_std",
+    "horiz_range",
+    "horiz_rms",
+    "vert_to_horiz_ratio",
+    "mag_band_0_1hz",
+    "mag_band_1_2hz",
+    "mag_band_2_3hz",
+    "mag_band_3_5hz",
+    "mag_band_5_8hz",
+    "mag_band_8_12hz",
+    "vert_dominant_hz",
+    "horiz_dominant_hz",
+    "autocorr_peak",
+    "autocorr_lag_s",
+    "mag_skew",
+    "mag_kurtosis",
+    "mag_p10",
+    "mag_p90"
+  ],
+  "classes": [
+    "still",
+    "walking",
+    "stairs",
+    "vigorous"
+  ],
+  "datasets": {
+    "motionsense": {
+      "windows": 21539,
+      "subjects": 24,
+      "per_class": {
+        "still": 9937,
+        "walking": 5275,
+        "stairs": 4302,
+        "vigorous": 2025
+      }
+    },
+    "ucihar": {
+      "windows": 10299,
+      "subjects": 30,
+      "per_class": {
+        "still": 5627,
+        "walking": 1722,
+        "stairs": 2950,
+        "vigorous": 0
+      }
+    }
+  },
+  "experiments": {
+    "motionsense_subject_cv/logistic": {
+      "balanced_accuracy": 0.9334,
+      "macro_f1": 0.9307,
+      "n": 21539
+    },
+    "motionsense_subject_cv/gradient_boosting": {
+      "balanced_accuracy": 0.9279,
+      "macro_f1": 0.9226,
+      "n": 21539
+    },
+    "train_motionsense_test_ucihar/logistic": {
+      "balanced_accuracy": 0.792,
+      "macro_f1": 0.7935,
+      "n": 10299
+    },
+    "train_ucihar_test_motionsense/logistic": {
+      "balanced_accuracy": 0.7486,
+      "macro_f1": 0.7487,
+      "n": 19514
+    },
+    "train_motionsense_test_ucihar/gradient_boosting": {
+      "balanced_accuracy": 0.7064,
+      "macro_f1": 0.6858,
+      "n": 10299
+    },
+    "train_ucihar_test_motionsense/gradient_boosting": {
+      "balanced_accuracy": 0.6746,
+      "macro_f1": 0.5974,
+      "n": 19514
+    },
+    "combined_subject_cv/logistic_exported": {
+      "balanced_accuracy": 0.9268,
+      "macro_f1": 0.9233,
+      "n": 31838
+    }
+  }
+}
