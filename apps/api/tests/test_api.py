@@ -2542,3 +2542,54 @@ def test_gemini_analyzer_reports_a_rejected_request(monkeypatch) -> None:
     analyzer = vision_provider.GeminiVisionAnalyzer(api_key="test-key", model="gemini-test")
     with pytest.raises(VisionProviderError):
         asyncio.run(analyzer.analyze_image(b"img", "photo.jpg"))
+
+
+def test_glasses_modules_default_on_and_caregiver_can_switch_them(client: TestClient) -> None:
+    seed(client)
+    listing = client.get("/api/caregiver/patients/1/modules", headers=caregiver_headers(1))
+    assert listing.status_code == 200
+    modules = listing.json()
+    assert [module["key"] for module in modules] == [
+        "recognition",
+        "reminders",
+        "tracker",
+        "zoom",
+        "motion",
+        "calls",
+        "vitals",
+    ]
+    assert all(module["enabled"] for module in modules)
+    assert next(module for module in modules if module["key"] == "vitals")["availability"] == "simulated"
+
+    update = client.patch(
+        "/api/caregiver/patients/1/modules/vitals",
+        headers=caregiver_headers(1),
+        json={"enabled": False},
+    )
+    assert update.status_code == 200
+    assert update.json()["enabled"] is False
+
+    wearer = client.get("/api/modules", headers=user_headers(1))
+    assert wearer.status_code == 200
+    assert {module["key"]: module["enabled"] for module in wearer.json()}["vitals"] is False
+    other_wearer = client.get("/api/modules", headers=user_headers(2))
+    assert {module["key"]: module["enabled"] for module in other_wearer.json()}["vitals"] is True
+
+    assert (
+        client.patch(
+            "/api/caregiver/patients/1/modules/vitals", headers=caregiver_headers(3), json={"enabled": True}
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            "/api/caregiver/patients/1/modules/vitals", headers=caregiver_headers(2), json={"enabled": True}
+        ).status_code
+        == 404
+    )
+    assert (
+        client.patch(
+            "/api/caregiver/patients/1/modules/jetpack", headers=caregiver_headers(1), json={"enabled": True}
+        ).status_code
+        == 404
+    )

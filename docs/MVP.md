@@ -144,6 +144,14 @@ Caregiver requests use a separate `X-MemoryCue-Caregiver-Id` header and a centra
 
 Important object definitions describe things a caregiver considers useful; they do not create `ObjectObservation` history. Profile bio, home context, and response style are stored but do not currently alter wearer answers or cues. Caregiver notes are stored for setup context and are not automatically included in answers, cues, or AI prompts. The caregiver identity mechanism is simulated and not production authentication; invitations, consent workflows, passwords, and production biometric security remain out of scope.
 
+## On-demand Glasses Modules
+
+Stage 9 turns MemoryCue from a single question-and-answer view into a small set of on-demand assistive modules that a caregiver switches on per person. The registry in `apps/api/app/modules.py` is the only list of modules; the API never invents one. The seven modules are: familiar faces and labelled objects (`recognition`), reminders and alerts (`reminders`), location tracker (`tracker`), zoom in and out (`zoom`), activity and fall-risk monitoring (`motion`), calls to loved ones (`calls`), and vital signs (`vitals`).
+
+Each module declares where it can honestly run. `browser` modules work in any browser. `phone` modules need a phone's geolocation or motion sensors and stay inactive on a laptop. `simulated` modules (vital signs) have no browser API, so the prototype reads a companion device that is always labelled as simulated in the wearer and caregiver views. None of this is medical monitoring, diagnosis, or an emergency service.
+
+Caregivers with `manage_profile` permission see a **Glasses modules** tab at `/caregiver` with one switch per module (`GET`/`PATCH /api/caregiver/patients/{id}/modules`). Every module is on by default; a switched-off module disappears from the wearer's module strip on `/app` (`GET /api/modules`, scoped to the selected profile). Module state is stored per patient in `patient_modules` and never changes stored memories, retrieval, or answers.
+
 ## Approved Known-Person Recognition
 
 Stage 7 adds opt-in recognition for people already present in a patient's caregiver-managed `Person` records. A caregiver with `manage_people` permission uploads a reference image containing exactly one face. The local API converts it to a pretrained dlib 128-dimensional ResNet embedding through the `dlib-bin` runtime and `face-recognition-models` package, then stores only that derived embedding in a patient-scoped enrollment row.
@@ -226,7 +234,7 @@ The first MVP does not include:
 - real Meta glasses integration;
 - global or continuous face recognition;
 - geofencing;
-- emergency dispatch;
+- emergency dispatch, fall alarms sent to emergency services, or clinical vital-sign monitoring;
 - medication confirmation;
 - medical diagnosis;
 - dementia diagnosis;

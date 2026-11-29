@@ -26,6 +26,7 @@ from .models import (
     MemoryObservation,
     ObjectObservation,
     Observation,
+    PatientModule,
     PatientProfile,
     Person,
     PersonFaceEnrollment,
@@ -60,7 +61,8 @@ SEEDED_MODELS = (
     Episode,
     Event,
     Observation,
-    PatientProfile,
+    PatientModule,
+        PatientProfile,
     Caregiver,
     User,
 )

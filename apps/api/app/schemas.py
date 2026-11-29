@@ -66,6 +66,20 @@ class PatientProfilePatch(BaseModel):
     response_style: str | None = Field(default=None, max_length=120)
 
 
+class ModuleResponse(BaseModel):
+    key: str
+    name: str
+    description: str
+    availability: Literal["browser", "phone", "simulated"]
+    enabled: bool
+    settings: dict = Field(default_factory=dict)
+
+
+class ModulePatch(BaseModel):
+    enabled: bool | None = None
+    settings: dict | None = None
+
+
 class PersonResponse(BaseModel):
     id: int
     name: str

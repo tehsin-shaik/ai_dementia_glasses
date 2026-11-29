@@ -324,3 +324,16 @@ class CuePresentation(Base):
     cue_key: Mapped[str] = mapped_column(String(255), nullable=False)
     presentation_id: Mapped[str] = mapped_column(String(36), nullable=False)
     presented_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, index=True)
+
+
+class PatientModule(Base):
+    """Caregiver-chosen on/off state and settings for one glasses module of one patient."""
+
+    __tablename__ = "patient_modules"
+    __table_args__ = (UniqueConstraint("user_id", "module_key", name="uq_patient_module_user_key"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    module_key: Mapped[str] = mapped_column(String(40), nullable=False)
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    settings: Mapped[dict | None] = mapped_column(JSON, nullable=True)

@@ -7,7 +7,7 @@ import {
 } from "../api";
 import SiteNav from "../SiteNav";
 
-type Tab = "profile" | "people" | "objects" | "schedule" | "moments" | "notes";
+type Tab = "profile" | "modules" | "people" | "objects" | "schedule" | "moments" | "notes";
 
 type PatientSummary = {
   user_id: number;
@@ -99,6 +99,7 @@ const CAREGIVERS = [
 ] as const;
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: "profile", label: "Profile" },
+  { id: "modules", label: "Glasses modules" },
   { id: "people", label: "People" },
   { id: "objects", label: "Important objects" },
   { id: "schedule", label: "Schedule" },
@@ -151,6 +152,47 @@ function parsePatients(payload: unknown): PatientSummary[] {
     throw new Error("The patient list returned an invalid response.");
   }
   return payload as PatientSummary[];
+}
+
+type ModuleAvailability = "browser" | "phone" | "simulated";
+
+type GlassesModule = {
+  key: string;
+  name: string;
+  description: string;
+  availability: ModuleAvailability;
+  enabled: boolean;
+};
+
+const AVAILABILITY_LABEL: Record<ModuleAvailability, string> = {
+  browser: "Works in the browser",
+  phone: "Uses phone sensors",
+  simulated: "Simulated device",
+};
+
+function parseModules(payload: unknown): GlassesModule[] {
+  if (!Array.isArray(payload)) {
+    throw new Error("Unexpected module data.");
+  }
+  return payload.map((item) => {
+    if (
+      !isRecord(item) ||
+      typeof item.key !== "string" ||
+      typeof item.name !== "string" ||
+      typeof item.description !== "string" ||
+      typeof item.enabled !== "boolean" ||
+      (item.availability !== "browser" && item.availability !== "phone" && item.availability !== "simulated")
+    ) {
+      throw new Error("Unexpected module data.");
+    }
+    return {
+      key: item.key,
+      name: item.name,
+      description: item.description,
+      availability: item.availability,
+      enabled: item.enabled,
+    };
+  });
 }
 
 function parseProfile(payload: unknown): PatientProfile {
@@ -285,6 +327,7 @@ export default function CaregiverPage() {
   const [objects, setObjects] = useState<ImportantObject[]>([]);
   const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
   const [notes, setNotes] = useState<CaregiverNote[]>([]);
+  const [modules, setModules] = useState<GlassesModule[] | null>(null);
   const [moments, setMoments] = useState<SavedMoment[]>([]);
   const [correctionDrafts, setCorrectionDrafts] = useState<Record<number, string>>({});
   const [correctionFields, setCorrectionFields] = useState<Record<number, CorrectionField>>({});
@@ -326,6 +369,7 @@ export default function CaregiverPage() {
   const activeTabCanManage = selectedPatient
     ? {
         profile: canManageProfile,
+        modules: canManageProfile,
         people: canManagePeople,
         objects: canManageObjects,
         schedule: canManageSchedule,
@@ -525,6 +569,19 @@ export default function CaregiverPage() {
         setSchedule(parsedSchedule);
         setNotes(parsedNotes);
         setMoments(parsedMoments);
+        try {
+          const modulesResponse = await caregiverFetch(`${baseUrl}/modules`, requestCaregiverId, {
+            signal: controller.signal,
+          });
+          const nextModules = modulesResponse.ok ? parseModules(await modulesResponse.json()) : null;
+          if (scopeIsCurrent(scope)) {
+            setModules(nextModules);
+          }
+        } catch (modulesError) {
+          if (!(modulesError instanceof DOMException && modulesError.name === "AbortError") && scopeIsCurrent(scope)) {
+            setModules(null);
+          }
+        }
       } catch (requestError) {
         const scope = { caregiverId: requestCaregiverId, patientId: requestPatientId, generation: requestGeneration };
         if (
@@ -940,6 +997,61 @@ export default function CaregiverPage() {
           {savingKey === "profile" ? "Saving..." : "Save profile"}
         </button>
       </form>
+    );
+  }
+
+  async function toggleModule(module: GlassesModule, enabled: boolean) {
+    if (!selectedPatient || activeCaregiverId === null) return;
+    const scope = { caregiverId: activeCaregiverId, patientId: selectedPatient.user_id, generation: detailGenerationRef.current };
+    const saved = await sendMutation(
+      scope,
+      `module:${module.key}`,
+      `${API_URL}/api/caregiver/patients/${selectedPatient.user_id}/modules/${module.key}`,
+      { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled }) },
+      enabled ? `${module.name} switched on for ${selectedPatient.preferred_name}.` : `${module.name} switched off for ${selectedPatient.preferred_name}.`,
+    );
+    if (saved) {
+      setModules((current) =>
+        current ? current.map((item) => (item.key === module.key ? { ...item, enabled } : item)) : current,
+      );
+    }
+  }
+
+  function renderModules() {
+    if (modules === null) {
+      return <p className="caregiver-muted">Module settings are unavailable for this profile.</p>;
+    }
+    return (
+      <div className="module-settings">
+        <p className="caregiver-muted">
+          Choose which glasses modules {selectedPatient?.preferred_name ?? "this person"} can use. Switched-off
+          modules disappear from the glasses display.
+        </p>
+        <ul className="module-list">
+          {modules.map((module) => (
+            <li key={module.key} className={module.enabled ? "module-row is-enabled" : "module-row"}>
+              <div className="module-row-text">
+                <span className="module-row-name">{module.name}</span>
+                <span className="module-row-description">{module.description}</span>
+                <span className={`module-availability module-availability-${module.availability}`}>
+                  {AVAILABILITY_LABEL[module.availability]}
+                </span>
+              </div>
+              <label className="module-switch">
+                <input
+                  type="checkbox"
+                  role="switch"
+                  aria-label={module.name}
+                  checked={module.enabled}
+                  disabled={!canManageProfile || savingKey !== null}
+                  onChange={(event) => void toggleModule(module, event.target.checked)}
+                />
+                <span>{module.enabled ? "On" : "Off"}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
     );
   }
 
@@ -1453,6 +1565,7 @@ export default function CaregiverPage() {
                       </p>
                     )}
                     {activeTab === "profile" && renderProfile()}
+                    {activeTab === "modules" && renderModules()}
                     {activeTab === "people" && renderPeople()}
                     {activeTab === "objects" && renderObjects()}
                     {activeTab === "schedule" && renderSchedule()}

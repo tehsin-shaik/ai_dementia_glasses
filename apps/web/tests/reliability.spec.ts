@@ -529,7 +529,7 @@ test("caregiver section tabs all stay visible on a phone", async ({ page }) => {
 
   await page.goto("/caregiver");
   const tabs = page.getByRole("navigation", { name: "Profile setup sections" }).getByRole("button");
-  await expect(tabs).toHaveCount(6);
+  await expect(tabs).toHaveCount(7);
   const clipped = await tabs.evaluateAll((buttons) =>
     buttons
       .filter((button) => {
@@ -621,4 +621,50 @@ test("a failed single-profile load offers Retry and section-level caregivers are
   await page.getByLabel("Demo caregiver").selectOption("2");
   await expect(page.locator(".patient-button").first()).toContainText("You can edit some sections");
   await expect(page.locator(".patient-button").nth(1)).toContainText("You can edit this setup");
+});
+
+test("caregiver module switches control which modules the wearer sees", async ({ page }) => {
+  let vitalsEnabled = true;
+  const moduleList = () => [
+    { key: "recognition", name: "Familiar faces and labelled objects", description: "Names people.", availability: "browser", enabled: true },
+    { key: "vitals", name: "Vital signs", description: "Companion device.", availability: "simulated", enabled: vitalsEnabled },
+  ];
+  await page.route("**/api/caregiver/**", async (route) => {
+    if (await fulfillPreflight(route)) return;
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (path === "/api/caregiver/patients") {
+      return fulfillJson(route, [alex]);
+    }
+    if (path.endsWith("/modules/vitals") && request.method() === "PATCH") {
+      vitalsEnabled = JSON.parse(request.postData() ?? "{}").enabled === true;
+      return fulfillJson(route, moduleList()[1]);
+    }
+    if (path.endsWith("/modules")) {
+      return fulfillJson(route, moduleList());
+    }
+    return fulfillPatientDetail(route, 1);
+  });
+  await page.route("**/api/modules", async (route) => {
+    if (await fulfillPreflight(route)) return;
+    return fulfillJson(route, moduleList());
+  });
+  await page.route("**/api/cues**", async (route) => {
+    if (await fulfillPreflight(route)) return;
+    return fulfillJson(route, []);
+  });
+
+  await page.goto("/caregiver");
+  await page.getByRole("button", { name: "Glasses modules", exact: true }).click();
+  const vitalsSwitch = page.getByRole("switch", { name: "Vital signs" });
+  await expect(vitalsSwitch).toBeChecked();
+  await expect(page.getByText("Simulated device")).toBeVisible();
+  await vitalsSwitch.click();
+  await expect(vitalsSwitch).not.toBeChecked();
+  await expect(page.getByText("Vital signs switched off for Alex.")).toBeVisible();
+
+  await page.goto("/app");
+  const strip = page.getByRole("navigation", { name: "Glasses modules" });
+  await expect(strip).toContainText("Familiar faces and labelled objects");
+  await expect(strip).not.toContainText("Vital signs");
 });

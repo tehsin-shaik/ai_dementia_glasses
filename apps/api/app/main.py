@@ -15,6 +15,7 @@ from .caregiver import router as caregiver_router
 from .cues.routes import router as cues_router
 from .database import SessionLocal, engine, get_db, init_db
 from .migrations import run_migrations
+from .modules import module_states
 from .face.routes import router as face_router
 from .identity import get_current_user
 from .episode_service import consolidate_in_background, grounded_episode_titles
@@ -33,6 +34,7 @@ from .query_service import answer_question
 from .rewind_service import DEFAULT_WINDOW_MINUTES, build_rewind
 from .runtime import allowed_origins, seed_if_empty
 from .schemas import (
+    ModuleResponse,
     HealthResponse,
     Language,
     MemoryListItem,
@@ -88,6 +90,14 @@ def query(
     current_user: User = Depends(get_current_user),
 ) -> QueryResponse:
     return answer_question(db, current_user.id, request.question, request.language)
+
+
+@app.get("/api/modules", response_model=list[ModuleResponse])
+def list_wearer_modules(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[ModuleResponse]:
+    return [ModuleResponse(**state) for state in module_states(db, current_user.id)]
 
 
 @app.get("/api/rewind", response_model=RewindResponse)

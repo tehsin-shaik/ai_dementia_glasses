@@ -28,6 +28,8 @@ from .models import (
     User,
 )
 from .schemas import (
+    ModulePatch,
+    ModuleResponse,
     CaregiverNoteCreate,
     CaregiverNoteResponse,
     FaceEnrollmentStatus,
@@ -51,6 +53,7 @@ from .face import provider as face_provider
 from .face.base import FaceRecognizerNotConfiguredError, MultipleFacesFoundError, NoFaceFoundError
 from .face.service import serialize_embedding
 from .media_storage import read_uploaded_image
+from .modules import module_states, set_module_state
 
 
 router = APIRouter(prefix="/api/caregiver", tags=["caregiver"])
@@ -236,6 +239,41 @@ def update_patient_profile(
         profile.response_style = _optional_text(fields["response_style"], "Response style", 120)
     db.commit()
     return _profile_response(profile)
+
+
+@router.get("/patients/{patient_user_id}/modules", response_model=list[ModuleResponse])
+def list_modules(
+    patient_user_id: int,
+    db: Session = Depends(get_db),
+    current_caregiver: Caregiver = Depends(get_current_caregiver),
+) -> list[ModuleResponse]:
+    require_caregiver_access(db, current_caregiver, patient_user_id, "view")
+    return [ModuleResponse(**state) for state in module_states(db, patient_user_id)]
+
+
+@router.patch("/patients/{patient_user_id}/modules/{module_key}", response_model=ModuleResponse)
+def update_module(
+    patient_user_id: int,
+    module_key: str,
+    payload: ModulePatch,
+    db: Session = Depends(get_db),
+    current_caregiver: Caregiver = Depends(get_current_caregiver),
+) -> ModuleResponse:
+    require_caregiver_access(db, current_caregiver, patient_user_id, "manage_profile")
+    fields = payload.model_dump(exclude_unset=True)
+    try:
+        set_module_state(
+            db,
+            patient_user_id,
+            module_key,
+            enabled=fields.get("enabled"),
+            settings=fields.get("settings"),
+        )
+    except KeyError:
+        raise HTTPException(status_code=404, detail="Unknown module.")
+    db.commit()
+    state = next(item for item in module_states(db, patient_user_id) if item["key"] == module_key)
+    return ModuleResponse(**state)
 
 
 @router.get("/patients/{patient_user_id}/people", response_model=list[PersonResponse])

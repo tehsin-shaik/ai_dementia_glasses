@@ -285,6 +285,30 @@ function parseSavedMemory(payload: unknown): { location: string; object_observat
   };
 }
 
+type GlassesModule = {
+  key: string;
+  name: string;
+  availability: "browser" | "phone" | "simulated";
+  enabled: boolean;
+};
+
+function parseGlassesModules(payload: unknown): GlassesModule[] {
+  if (!Array.isArray(payload)) return [];
+  return payload.flatMap((item) => {
+    if (
+      typeof item !== "object" ||
+      item === null ||
+      typeof (item as GlassesModule).key !== "string" ||
+      typeof (item as GlassesModule).name !== "string" ||
+      typeof (item as GlassesModule).enabled !== "boolean"
+    ) {
+      return [];
+    }
+    const module = item as GlassesModule;
+    return [{ key: module.key, name: module.name, availability: module.availability, enabled: module.enabled }];
+  });
+}
+
 function parseProactiveCues(payload: unknown): ProactiveCue[] {
   if (!isRecord(payload) || !Array.isArray(payload.cues)) {
     throw new Error("The proactive cue response was invalid.");
@@ -363,6 +387,7 @@ export default function WearerApp() {
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [proactiveCuesEnabled, setProactiveCuesEnabled] = useState(true);
   const [proactiveCue, setProactiveCue] = useState<ProactiveCue | null>(null);
+  const [glassesModules, setGlassesModules] = useState<GlassesModule[]>([]);
   const [proactiveRefreshToken, setProactiveRefreshToken] = useState(0);
   const [rewindRefreshToken, setRewindRefreshToken] = useState(0);
   const hudRequestRef = useRef(0);
@@ -411,6 +436,26 @@ export default function WearerApp() {
   useEffect(() => {
     setMemoryTimestamp(localDateTimeValue(new Date()));
   }, [activeUserId]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setGlassesModules([]);
+    (async () => {
+      try {
+        const response = await memoryCueFetch(`${API_URL}/api/modules`, activeUserId, { signal: controller.signal });
+        if (!response.ok) return;
+        const modules = parseGlassesModules(await response.json());
+        if (!controller.signal.aborted) {
+          setGlassesModules(modules);
+        }
+      } catch {
+        // The module strip is optional; asking still works without it.
+      }
+    })();
+    return () => controller.abort();
+  }, [activeUserId]);
+
+  const enabledModules = glassesModules.filter((module) => module.enabled);
 
   useEffect(() => {
     setVoiceInputSupported(isVoiceInputSupported());
@@ -1101,6 +1146,18 @@ export default function WearerApp() {
             </label>
           </div>
         </header>
+
+        {enabledModules.length > 0 && (
+          <nav className="module-strip" aria-label="Glasses modules">
+            <ul>
+              {enabledModules.map((module) => (
+                <li key={module.key} className={`module-chip module-chip-${module.availability}`}>
+                  {module.name}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <section
           className="question-panel ask-panel"

@@ -284,6 +284,7 @@ The distinction matters: the system reports what it remembers seeing rather than
 The `/caregiver` page is a small development prototype for trusted patient context. Select a simulated caregiver, choose one of the patients explicitly linked to that caregiver, and manage:
 
 * patient profile details and response preferences;
+* which of the seven glasses modules are switched on for that person (faces and labelled objects, reminders, location tracker, zoom, activity and fall-risk monitoring, calls to loved ones, vital signs); modules that need phone sensors or a simulated companion device are labelled as such;
 * known people and relationships;
 * important object definitions;
 * schedule items; and

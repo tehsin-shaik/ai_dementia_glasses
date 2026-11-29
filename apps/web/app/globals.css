@@ -5651,3 +5651,96 @@ h3 { text-wrap: balance; }
 .caregiver-coming-soon .caregiver-form-grid {
   margin-top: 12px;
 }
+
+/* Glasses modules: wearer strip and caregiver settings */
+.module-strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.module-chip {
+  font-size: 0.95rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #1f2937;
+}
+
+.module-chip-phone {
+  border: 1px dashed rgba(15, 23, 42, 0.3);
+}
+
+.module-chip-simulated {
+  border: 1px dashed rgba(180, 83, 9, 0.6);
+  color: #92400e;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.module-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.module-row.is-enabled {
+  border-color: rgba(190, 24, 60, 0.35);
+}
+
+.module-row-text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.module-row-name {
+  font-weight: 600;
+}
+
+.module-row-description {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.module-availability {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.module-availability-simulated {
+  color: #92400e;
+}
+
+.module-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.module-switch input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .module-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
