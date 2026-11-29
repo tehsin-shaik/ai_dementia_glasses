@@ -2,6 +2,8 @@
   <img src="docs/images/memorycue-ad.gif" alt="MemoryCue: a pair of smart glasses on a table; the lens lights up with the question “Where did I leave my keys?” and answers “Your keys are on the kitchen counter.”" width="960">
 </p>
 
+<p align="center"><img src="docs/images/memorycue-mark.svg" alt="MemoryCue mark" width="72"></p>
+
 <h1 align="center">MemoryCue</h1>
 
 <p align="center">

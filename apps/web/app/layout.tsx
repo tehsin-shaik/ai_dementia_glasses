@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Inter, Outfit } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter, Instrument_Serif, Quicksand } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -7,9 +7,21 @@ const inter = Inter({
   variable: "--font-sans",
 });
 
-const outfit = Outfit({
+const display = Inter({
   subsets: ["latin"],
   variable: "--font-display",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-serif",
+});
+
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-rounded",
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
@@ -31,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} ${plexArabic.variable}`}
+      className={`${inter.variable} ${display.variable} ${plexArabic.variable} ${serif.variable} ${quicksand.variable}`}
     >
       <body>{children}</body>
     </html>
