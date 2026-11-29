@@ -38,6 +38,7 @@ from .query_service import answer_question
 from .rewind_service import DEFAULT_WINDOW_MINUTES, build_rewind
 from .runtime import allowed_origins, seed_if_empty
 from .schemas import (
+    PersonResponse,
     ContactResponse,
     ScheduleResponse,
     ModuleResponse,
@@ -137,6 +138,17 @@ def list_contacts(
         for person in people
         if person.phone
     ]
+
+
+@app.get("/api/people", response_model=list[PersonResponse])
+def list_people(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[PersonResponse]:
+    """Everyone the caregiver listed for this wearer, with or without a phone number."""
+
+    people = db.scalars(select(Person).where(Person.user_id == current_user.id).order_by(Person.id))
+    return [PersonResponse(id=p.id, name=p.name, relationship=p.relationship, phone=p.phone) for p in people]
 
 
 @app.post("/api/objects/scan", response_model=ObjectScanResponse)

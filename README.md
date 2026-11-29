@@ -91,14 +91,14 @@ The wearer asks, by voice or text, and hears one short answer with its source:
 Around that core, seven on-demand **modules** are switched on per person by a caregiver, each labelled by what it really is today (browser, phone sensors, or a simulated device): familiar faces and QR-labelled objects, reminders and alerts, a location tracker and safe place, camera zoom, an activity monitor, calls to loved ones, and a clearly-labelled simulated vitals card.
 
 <p align="center">
-  <img src="docs/images/site-phones.webp" alt="Phone app Today and Safe screens beside a grounded answer card" width="960">
+  <img src="docs/images/site-phones.webp" alt="Phone app Home and Reminders screens beside a grounded answer card" width="960">
 </p>
 
 <p align="center">
   <img src="docs/images/site-wearer.webp" alt="Wearer app in the browser: Ask MemoryCue with suggested questions, language toggle and the answer card" width="960">
 </p>
 
-**Surfaces.** `/` product and research overview with the glasses concept you can take apart · `/app` the wearer app in the browser (camera, questions, voice, review-and-save) · `apps/mobile` the Expo phone app (Ask, See, Today, Call, Safe, Me) · `/experience` a first-person 3D morning through the glasses · `/caregiver` the caregiver portal · `/demo` development tools.
+**Surfaces.** `/` product and research overview with the glasses concept you can take apart · `/app` the wearer app in the browser (camera, questions, voice, review-and-save) · `apps/mobile` the Expo phone app (Home, Reminders, Memories, plus See, Call and Safe) · `/experience` a first-person 3D morning through the glasses · `/caregiver` the caregiver portal · `/demo` development tools.
 
 <p align="center">
   <img src="docs/images/site-experience.webp" alt="First-person 3D experience: a kitchen scene with the glasses panel offering to save 'Making tea'" width="960">
@@ -206,7 +206,7 @@ The cross-dataset rows are the honest estimate for a phone carried somewhere new
 
 ### 4.4 System tests
 
-450 API tests (pytest) and 60 browser tests (Playwright) run deterministically against seeded data, including a 20-scenario question rubric with adversarial cases (ambiguous hours, other people's belongings, unrelated past-tense questions) that must abstain.
+451 API tests (pytest) and 60 browser tests (Playwright) run deterministically against seeded data, including a 20-scenario question rubric with adversarial cases (ambiguous hours, other people's belongings, unrelated past-tense questions) that must abstain.
 
 ## 5. Caregiver loop and safety design
 
@@ -267,7 +267,7 @@ Open http://localhost:3000. **Try the demo** or `/app` for the wearer, `/caregiv
 **Tests and research:**
 
 ```bash
-cd apps/api && .venv/bin/python -m pytest -q                 # 450 API tests
+cd apps/api && .venv/bin/python -m pytest -q                 # 451 API tests
 cd apps/web && npx tsc --noEmit && npm run build && npx playwright test   # typecheck, build, 60 browser tests
 cd research/retrieval && python train_intent.py --export && python benchmark_query.py
 cd research/events    && python train.py --export            # needs the Breakfast Actions labels
@@ -282,7 +282,7 @@ cd research/motion    && python train.py                     # needs MotionSense
 │   ├── api/            FastAPI + SQLAlchemy: memory layers, query, modules, caregiver, vision, face, QR
 │   │   └── app/        intent_model.py / activity_model.py run the exported JSON weights in plain Python
 │   ├── web/            Next.js: product page (3D glasses concept), /app, /caregiver, /experience, /demo
-│   └── mobile/         Expo app for the wearer (Ask, See, Today, Call, Safe, Me) with the on-device motion model
+│   └── mobile/         Expo app for the wearer (Home, Reminders, Memories; See, Call, Safe) with the on-device motion model
 ├── research/
 │   ├── retrieval/      question paraphrases, intent training, end-to-end /api/query benchmark
 │   ├── events/         activity scorer trained on Breakfast Actions labels
@@ -301,6 +301,6 @@ Further reading: [MVP definition](docs/MVP.md) · [Architecture](docs/architectu
 - **MotionSense** (M. Malekzadeh et al., 2018) and **UCI HAR** (D. Anguita et al., 2013): accelerometer datasets for the motion classifier.
 - **dlib** face-recognition ResNet and landmark models (D. King) for opt-in known-person matching, run locally.
 - **Gemini** (optional, bring your own key) for capture descriptions.
-- Demo photos are CC0; the glasses are an original concept model. Fonts: Instrument Serif, Inter, Quicksand.
+- Demo photos are CC0; the glasses are an original concept model. Fonts: Instrument Serif, Inter.
 
 MemoryCue is an experimental assistive-technology prototype. It is not a medical device, not a diagnostic system, and not a replacement for caregivers or clinicians.

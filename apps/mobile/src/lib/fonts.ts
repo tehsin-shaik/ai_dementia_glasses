@@ -1,11 +1,13 @@
-import { Quicksand_400Regular, Quicksand_500Medium, Quicksand_600SemiBold, Quicksand_700Bold } from "@expo-google-fonts/quicksand";
+import { InstrumentSerif_400Regular } from "@expo-google-fonts/instrument-serif";
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from "@expo-google-fonts/inter";
 
-/** Quicksand: soft and rounded, easier on an anxious reader than a hard grotesque. */
-export const fontAssets = { Quicksand_400Regular, Quicksand_500Medium, Quicksand_600SemiBold, Quicksand_700Bold };
+/** The website's pair: Instrument Serif for titles, Inter for everything else. */
+export const fontAssets = { InstrumentSerif_400Regular, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold };
 
 export const fonts = {
-  regular: "Quicksand_400Regular",
-  medium: "Quicksand_500Medium",
-  semibold: "Quicksand_600SemiBold",
-  bold: "Quicksand_700Bold",
+  serif: "InstrumentSerif_400Regular",
+  regular: "Inter_400Regular",
+  medium: "Inter_500Medium",
+  semibold: "Inter_600SemiBold",
+  bold: "Inter_700Bold",
 } as const;

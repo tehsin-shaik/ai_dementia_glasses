@@ -42,14 +42,14 @@ export default function PhoneShowcase() {
       <div className="mc-phone mc-phone-back">
         <div className="mc-phone-island" aria-hidden="true" />
         <div className="mc-phone-screen">
-          <Image src="/home/screen-safe.webp" alt="MemoryCue Safe screen: location tracker, activity and simulated vital signs" width={600} height={1298} className="mc-phone-shot" />
+          <Image src="/home/screen-memories.webp" alt="MemoryCue Memories screen: recent saved moments and the people the caregiver listed" width={600} height={1298} className="mc-phone-shot" />
         </div>
       </div>
       <div className="mc-phone mc-phone-front">
         <div className="mc-phone-island" aria-hidden="true" />
         <div className="mc-phone-screen">
           <Image src="/home/screen-home.webp" alt="MemoryCue Home screen answering where the keys are" width={600} height={1298} className="mc-phone-shot" />
-          <Image src="/home/screen-today.webp" alt="MemoryCue Today screen with the day's plan" width={600} height={1298} className="mc-phone-shot mc-phone-shot-next" />
+          <Image src="/home/screen-reminders.webp" alt="MemoryCue Reminders screen with the home plan and timely hints" width={600} height={1298} className="mc-phone-shot mc-phone-shot-next" />
         </div>
       </div>
     </div>

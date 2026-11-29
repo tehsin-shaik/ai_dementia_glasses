@@ -12,15 +12,14 @@ EXPO_PUBLIC_API_URL=http://<your-laptop-ip>:8000 npx expo start
 
 Scan the QR code with **Expo Go** on your iPhone (same Wi-Fi as the laptop), press `w` for the browser, or `a` for an Android emulator. Without `EXPO_PUBLIC_API_URL` the app uses the laptop that serves the bundle on port 8000. The API must allow the app's origin for the web build (`ALLOWED_ORIGINS`).
 
-## Tabs
+## Screens
 
-| Tab | Module | What it does |
+| Screen | Module | What it does |
 |---|---|---|
-| Ask | — | Typed question → grounded answer, spoken aloud, with evidence lines |
-| See | recognition, zoom | Who is this? (one photo to `/api/face/recognize`), What is this? (QR label → `/api/objects/scan`), zoom 1–4× |
-| Today | reminders | Polls `/api/cues`; a due reminder vibrates, speaks and posts a notification |
-| Call | calls | Caregiver-entered numbers from `/api/contacts`, one tap opens the dialler |
-| Safe | tracker, motion, vitals | GPS distance from a safe place kept on the phone; rule-based activity from the accelerometer; a clearly labelled simulated vitals card |
-| Me | — | Demo profile, language, and the module switches set by the caregiver |
+| Home | — | Ask box (typed question → grounded answer with evidence lines, spoken aloud), today's hints with passed ones struck through, weekly highlights from `/api/memories`, a month calendar with planned days marked, quick actions |
+| Reminders | reminders | A plan of the home with the latest saved moment per room; timely hints from `/api/schedule` with All / Coming up / Done filters; a due cue from `/api/cues` vibrates, speaks and posts a notification |
+| Memories | — | Recent saved moments (tap to read or hear one), people the caregiver listed grouped as family and friends, a person page with things to remember and a call button, Add Memory (photo + title + place → `/api/memories`) |
+| Settings | — | Page from the gear: demo profile, language, emergency contact, the caregiver's module switches |
+| See, Call, Safe | recognition, calls, tracker/motion/vitals | Reached from Home's quick actions: camera (Who is this?, What is this?), one-tap dialling, GPS distance from a safe place, the on-device activity model, a clearly labelled simulated vitals card |
 
-Tabs for switched-off modules are hidden. Nothing here is medical monitoring, fall detection, or an emergency service.
+Quick actions for switched-off modules are hidden. Nothing here is medical monitoring, fall detection, or an emergency service.

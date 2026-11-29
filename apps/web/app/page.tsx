@@ -65,7 +65,7 @@ export default function HomePage() {
           <PhoneShowcase />
           <div>
             <h2 id="ask-title">Ask. Hear the answer. See why.</h2>
-            <p className="mc-lead">Every answer comes with the saved moment behind it, or an honest “I don&apos;t know”. Spoken aloud, in English or Arabic, in large rounded type.</p>
+            <p className="mc-lead">Every answer comes with the saved moment behind it, or an honest “I don&apos;t know”. Spoken aloud, in English or Arabic, in large, clear type.</p>
             <div className="mc-lens" aria-label="Example answer">
               <small>YOU ASKED</small>
               <div className="mc-lens-q">“Where did I leave my keys?”</div>

@@ -1,43 +1,46 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { router } from "expo-router";
 import * as Speech from "expo-speech";
-import { Header } from "../../components/Header";
-import { IconTile } from "../../components/IconTile";
-import { getJson, postJson, type ProactiveCue, type QueryResponse } from "../../lib/api";
+import { Calendar } from "../../components/Calendar";
+import { HintRow } from "../../components/HintRow";
+import { MemoryTile } from "../../components/MemoryTile";
+import { Screen } from "../../components/Screen";
+import { getJson, postJson, type MemoryListItem, type QueryResponse, type ScheduleItem } from "../../lib/api";
 import { useSession } from "../../lib/session";
-import { colors, shadow, ui } from "../../lib/theme";
+import { colors, ui } from "../../lib/theme";
 import { fonts } from "../../lib/fonts";
+import { dayKey, timeLabel } from "../../lib/format";
 
 const SUGGESTIONS = {
-  en: ["Where are my keys?", "What was I just doing?", "What am I doing today?", "Who is Sarah?"],
-  ar: ["أين مفاتيحي؟", "ماذا كنت أفعل؟", "ماذا سأفعل اليوم؟"],
-};
+  en: ["Where are my keys?", "What was I doing?", "Who is Sarah?", "What am I doing today?"],
+  ar: ["أين مفاتيحي؟", "ماذا كنت أفعل؟", "من هي سارة؟", "ماذا سأفعل اليوم؟"],
+} as const;
 
 export default function HomeScreen() {
   const { userId, language, moduleOn } = useSession();
-  const router = useRouter();
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<QueryResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [nextCue, setNextCue] = useState<ProactiveCue | null>(null);
+  const [schedule, setSchedule] = useState<ScheduleItem[]>([]);
+  const [memories, setMemories] = useState<MemoryListItem[]>([]);
+  const [now, setNow] = useState(() => new Date());
 
-  const loadCue = useCallback(async () => {
-    try {
-      const payload = await getJson<{ cues: ProactiveCue[] }>("/api/cues", userId);
-      setNextCue(payload.cues[0] ?? null);
-    } catch {
-      setNextCue(null);
-    }
+  const load = useCallback(async () => {
+    setNow(new Date());
+    const [items, moments] = await Promise.allSettled([getJson<ScheduleItem[]>("/api/schedule", userId), getJson<MemoryListItem[]>("/api/memories", userId)]);
+    setSchedule(items.status === "fulfilled" ? items.value : []);
+    setMemories(moments.status === "fulfilled" ? moments.value : []);
   }, [userId]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    void loadCue();
-  }, [loadCue]);
+    void load();
+    const id = setInterval(() => void load(), 60_000);
+    return () => clearInterval(id);
+  }, [load]);
 
   async function ask(text = question) {
     const trimmed = text.trim();
@@ -58,51 +61,52 @@ export default function HomeScreen() {
   }
 
   const ar = language === "ar";
-  return (
-    <SafeAreaView style={ui.screen} edges={["top", "left", "right"]}>
-      <ScrollView contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
-        <Header subtitle={ar ? "اسألني عن أشيائك ويومك والأشخاص الذين تعرفهم." : "Ask me about your things, your day, and the people you know."} />
+  const today = schedule.filter((item) => dayKey(item.scheduled_at) === dayKey(now.toISOString()));
+  const actions = [
+    moduleOn("recognition") && { icon: "person-outline" as const, label: ar ? "من هذا؟" : "Who is this?", to: "/(tabs)/see" as const },
+    moduleOn("recognition") && { icon: "qr-code-outline" as const, label: ar ? "ما هذا؟" : "What is this?", to: "/(tabs)/see" as const },
+    moduleOn("calls") && { icon: "call-outline" as const, label: ar ? "اتصل" : "Call", to: "/(tabs)/call" as const },
+    { icon: "shield-checkmark-outline" as const, label: ar ? "آمن" : "Safe", to: "/(tabs)/safe" as const },
+  ].filter((action): action is Exclude<typeof action, false> => Boolean(action));
 
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 10, paddingLeft: 18, backgroundColor: colors.card, borderRadius: 999, ...shadow }}>
-            <Ionicons name="search" size={20} color={colors.muted} />
+  return (
+    <Screen title={ar ? "الرئيسية" : "Home"}>
+      <View style={{ gap: 8 }}>
+        <View style={[ui.row, { gap: 8 }]}>
+          <View style={[ui.row, ui.input, { flex: 1, paddingHorizontal: 12 }]}>
+            <Ionicons name="search" size={16} color={colors.muted} />
             <TextInput
-              style={{ flex: 1, minHeight: 58, fontSize: 18, color: colors.text, paddingRight: 12, fontFamily: fonts.regular }}
+              style={{ flex: 1, fontSize: 14, color: colors.text, fontFamily: fonts.regular, paddingVertical: 10 }}
               value={question}
               onChangeText={setQuestion}
-              placeholder={ar ? "اكتب سؤالك" : "Ask a question…"}
-              placeholderTextColor={colors.muted}
+              placeholder={ar ? "اسألني عن أشيائك ويومك" : "Ask about your things, your day, your people…"}
+              placeholderTextColor={colors.faint}
               returnKeyType="send"
               onSubmitEditing={() => void ask()}
               accessibilityLabel="Question"
             />
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Ask" disabled={busy || !question.trim()} onPress={() => void ask()} style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: colors.text, alignItems: "center", justifyContent: "center", opacity: busy || !question.trim() ? 0.4 : 1 }}>
-            {busy ? <ActivityIndicator color="#fff" /> : <Ionicons name="arrow-up" size={24} color="#fff" />}
+          <Pressable accessibilityRole="button" accessibilityLabel="Ask" disabled={busy || !question.trim()} onPress={() => void ask()} style={[ui.button, { width: 44, paddingHorizontal: 0, opacity: busy || !question.trim() ? 0.4 : 1 }]}>
+            {busy ? <ActivityIndicator color="#fff" /> : <Ionicons name="arrow-up" size={18} color="#fff" />}
           </Pressable>
         </View>
-
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
           {SUGGESTIONS[language].map((text) => (
             <Pressable key={text} accessibilityRole="button" onPress={() => { setQuestion(text); void ask(text); }} style={ui.pill}>
               <Text style={ui.pillText}>{text}</Text>
             </Pressable>
           ))}
         </ScrollView>
-
         {error && <Text style={[ui.body, { color: colors.danger }]} accessibilityRole="alert">{error}</Text>}
         {result && (
           <View style={ui.card} accessibilityLiveRegion="polite">
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Ionicons name="sparkles" size={18} color={colors.accentDeep} />
-              <Text style={ui.badge}>{ar ? "آخر تسجيل" : result.evidence.length > 0 ? "From your saved moments" : "Answer"}</Text>
-            </View>
+            <Text style={ui.badge}>{result.evidence.length > 0 ? (ar ? "من لحظاتك المحفوظة" : "From your saved moments") : ar ? "إجابة" : "Answer"}</Text>
             <Text style={ui.answer}>{result.answer}</Text>
             {result.evidence.length > 0 ? (
-              <View style={{ gap: 6, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+              <View style={{ gap: 4, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8 }}>
                 {result.evidence.map((item) => (
-                  <View key={item.source_id} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
-                    <Ionicons name="checkmark-circle" size={18} color={colors.accent} />
+                  <View key={item.source_id} style={[ui.row, { alignItems: "flex-start", gap: 6 }]}>
+                    <Ionicons name="checkmark-circle" size={14} color={colors.green} style={{ marginTop: 2 }} />
                     <Text style={[ui.muted, { flex: 1 }]}>{item.label}: {item.detail}</Text>
                   </View>
                 ))}
@@ -110,37 +114,56 @@ export default function HomeScreen() {
             ) : (
               <Text style={ui.muted}>{ar ? "لا يوجد سجل محفوظ لهذا." : "Nothing saved supports more than this."}</Text>
             )}
-            <Pressable accessibilityRole="button" onPress={() => Speech.speak(result.answer, { language: ar ? "ar" : "en" })} style={{ flexDirection: "row", gap: 8, alignItems: "center", alignSelf: "flex-start" }}>
-              <Ionicons name="volume-high" size={20} color={colors.accentDeep} />
-              <Text style={{ color: colors.accentDeep, fontFamily: fonts.bold, fontSize: 16 }}>{ar ? "اسمع مرة أخرى" : "Hear it again"}</Text>
+            <Pressable accessibilityRole="button" onPress={() => Speech.speak(result.answer, { language: ar ? "ar" : "en" })} style={[ui.row, { alignSelf: "flex-start", gap: 6 }]}>
+              <Ionicons name="volume-high-outline" size={16} color={colors.accent} />
+              <Text style={{ color: colors.accent, fontFamily: fonts.semibold, fontSize: 13 }}>{ar ? "اسمع مرة أخرى" : "Hear it again"}</Text>
             </Pressable>
           </View>
         )}
+      </View>
 
-        <Text style={ui.section}>{ar ? "إجراءات سريعة" : "Quick actions"}</Text>
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          {moduleOn("recognition") && <IconTile icon="person" label={ar ? "من هذا؟" : "Who is this?"} tint="#2563eb" onPress={() => router.push("/(tabs)/see")} />}
-          {moduleOn("recognition") && <IconTile icon="qr-code" label={ar ? "ما هذا؟" : "What is this?"} tint="#7c3aed" onPress={() => router.push("/(tabs)/see")} />}
-          {moduleOn("reminders") && <IconTile icon="calendar" label={ar ? "اليوم" : "Today"} tint="#ea580c" onPress={() => router.push("/(tabs)/today")} />}
-          {moduleOn("calls") && <IconTile icon="call" label={ar ? "اتصل" : "Call"} tint="#16a34a" onPress={() => router.push("/(tabs)/call")} />}
+      <View style={{ gap: 8 }}>
+        <View style={[ui.row, { justifyContent: "space-between" }]}>
+          <Text style={ui.section}>{ar ? "اليوم" : "Today"}</Text>
+          {moduleOn("reminders") && (
+            <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/reminders")}><Text style={{ fontSize: 12, fontFamily: fonts.medium, color: colors.accent }}>{ar ? "الكل" : "See all"}</Text></Pressable>
+          )}
         </View>
+        {today.length === 0 && <Text style={ui.muted}>{ar ? "لا شيء مخطط لليوم." : "Nothing planned for today."}</Text>}
+        {today.map((item) => (
+          <HintRow key={item.id} time={timeLabel(item.scheduled_at)} title={item.title} done={new Date(item.scheduled_at) <= now} tag={new Date(item.scheduled_at) <= now ? "Done" : "Coming up"} onPress={() => Speech.speak(`${item.title} at ${timeLabel(item.scheduled_at)}`, { language: ar ? "ar" : "en" })} />
+        ))}
+      </View>
 
-        {nextCue && (
-          <>
-            <Text style={ui.section}>{ar ? "التالي" : "Coming up"}</Text>
-            <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/today")} style={[ui.card, { flexDirection: "row", alignItems: "center", gap: 14 }]}>
-              <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.accentSoft, alignItems: "center", justifyContent: "center" }}>
-                <Ionicons name={nextCue.type === "schedule_due" ? "alarm" : "time"} size={24} color={colors.accentDeep} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 17, fontFamily: fonts.bold, color: colors.text }}>{nextCue.title}</Text>
-                <Text style={ui.muted}>{nextCue.message}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={22} color={colors.muted} />
-            </Pressable>
-          </>
-        )}
-      </ScrollView>
-    </SafeAreaView>
+      <View style={{ gap: 8 }}>
+        <View style={[ui.row, { justifyContent: "space-between" }]}>
+          <Text style={ui.section}>{ar ? "أبرز لحظات الأسبوع" : "Weekly Highlights"}</Text>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/memories")}><Text style={{ fontSize: 12, fontFamily: fonts.medium, color: colors.accent }}>{ar ? "الكل" : "See all"}</Text></Pressable>
+        </View>
+        {memories.length === 0 && <Text style={ui.muted}>{ar ? "لا توجد لحظات محفوظة بعد." : "No saved moments yet."}</Text>}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+          {memories.slice(0, 8).map((item) => <MemoryTile key={item.id} item={item} onPress={() => router.push("/(tabs)/memories")} />)}
+        </ScrollView>
+      </View>
+
+      <View style={{ gap: 8 }}>
+        <Text style={ui.section}>{ar ? "القادم" : "Coming Up"}</Text>
+        <Calendar marked={schedule.map((item) => dayKey(item.scheduled_at))} today={now} />
+      </View>
+
+      {actions.length > 0 && (
+        <View style={{ gap: 8 }}>
+          <Text style={ui.section}>{ar ? "إجراءات سريعة" : "Quick actions"}</Text>
+          <View style={[ui.row, { gap: 8 }]}>
+            {actions.map((action) => (
+              <Pressable key={action.label} accessibilityRole="button" onPress={() => router.push(action.to)} style={[ui.card, { flex: 1, alignItems: "center", padding: 10, gap: 6 }]}>
+                <Ionicons name={action.icon} size={20} color={colors.text} />
+                <Text numberOfLines={1} style={{ fontSize: 10, fontFamily: fonts.medium, color: colors.text }}>{action.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      )}
+    </Screen>
   );
 }

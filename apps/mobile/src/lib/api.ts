@@ -48,3 +48,21 @@ export type ProactiveCue = { id: string; type: string; title: string; message: s
 export type RecognitionResponse = { recognized: boolean; answer: string; name?: string | null; relationship?: string | null };
 export type ObjectScanResponse = { recognized: boolean; answer: string };
 export type ScheduleItem = { id: number; title: string; scheduled_at: string };
+
+export type Person = { id: number; name: string; relationship: string; phone: string | null };
+export type MemoryListItem = {
+  id: number;
+  timestamp: string;
+  location: string;
+  description: string;
+  image_url: string | null;
+  title: string | null;
+  episode_id: number | null;
+  episode_title: string | null;
+};
+
+/** Absolute URL for an image the API serves under /api/media. */
+export function mediaUrl(path: string | null): string | null {
+  if (!path) return null;
+  return path.startsWith("http") ? path : `${apiUrl()}${path}`;
+}

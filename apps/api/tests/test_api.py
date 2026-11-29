@@ -2717,3 +2717,15 @@ def test_schedule_lists_only_todays_items_for_the_wearer(client: TestClient) -> 
     assert created.status_code == 201
     assert "Dentist" not in [item["title"] for item in client.get("/api/schedule", headers=user_headers(1)).json()]
     assert "Dentist" not in [item["title"] for item in client.get("/api/schedule", headers=user_headers(2)).json()]
+
+
+def test_people_lists_everyone_the_caregiver_saved_for_the_wearer(client: TestClient) -> None:
+    seed(client)
+    response = client.get("/api/people", headers=user_headers(1))
+    assert response.status_code == 200
+    people = response.json()
+    assert [p["name"] for p in people] == ["Sarah"]
+    assert people[0]["relationship"] == "Daughter"
+    other = client.get("/api/people", headers=user_headers(2))
+    assert other.status_code == 200
+    assert [p["id"] for p in other.json()] != [p["id"] for p in people]
