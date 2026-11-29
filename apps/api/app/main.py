@@ -32,12 +32,13 @@ from .media_storage import (
     store_uploaded_image,
 )
 from .memory_service import save_reviewed_moment
-from .models import MediaBlob, Memory, MemoryObservation, Observation, User
+from .models import MediaBlob, Memory, MemoryObservation, Observation, Person, User
 from .observation_service import ObservationValidationError
 from .query_service import answer_question
 from .rewind_service import DEFAULT_WINDOW_MINUTES, build_rewind
 from .runtime import allowed_origins, seed_if_empty
 from .schemas import (
+    ContactResponse,
     ModuleResponse,
     ObjectScanRequest,
     ObjectScanResponse,
@@ -96,6 +97,23 @@ def query(
     current_user: User = Depends(get_current_user),
 ) -> QueryResponse:
     return answer_question(db, current_user.id, request.question, request.language)
+
+
+@app.get("/api/contacts", response_model=list[ContactResponse])
+def list_contacts(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[ContactResponse]:
+    """Caregiver-listed people with a phone number, for the wearer's one-tap call buttons."""
+
+    people = db.scalars(
+        select(Person).where(Person.user_id == current_user.id, Person.phone.is_not(None)).order_by(Person.id)
+    )
+    return [
+        ContactResponse(id=person.id, name=person.name, relationship=person.relationship, phone=person.phone)
+        for person in people
+        if person.phone
+    ]
 
 
 @app.post("/api/objects/scan", response_model=ObjectScanResponse)

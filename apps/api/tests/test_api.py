@@ -2629,3 +2629,73 @@ def test_qr_labels_resolve_only_inside_the_wearers_own_profile(client: TestClien
     assert created["label_value"] != keys["label_value"]
     fresh = client.post("/api/objects/scan", headers=user_headers(1), json={"label": created["label_value"]}).json()
     assert fresh["answer"] == "This is your Glasses case."
+
+
+def test_due_reminder_outranks_upcoming_and_expires_after_grace(client: TestClient, monkeypatch) -> None:
+    seed(client)
+    clear_schedule(client, 1)
+    monkeypatch.setenv("CUE_SCHEDULE_LOOKAHEAD_MINUTES", "30")
+    monkeypatch.setenv("CUE_SCHEDULE_DUE_MINUTES", "10")
+    monkeypatch.setenv("CUE_OBJECT_LOOKBACK_MINUTES", "0")
+    due = client.post(
+        "/api/caregiver/patients/1/schedule",
+        headers=caregiver_headers(1),
+        json={"title": "Take morning tablets", "scheduled_at": timestamp_in(-2)},
+    ).json()
+    client.post(
+        "/api/caregiver/patients/1/schedule",
+        headers=caregiver_headers(1),
+        json={"title": "Sarah visits", "scheduled_at": timestamp_in(10)},
+    )
+    client.post(
+        "/api/caregiver/patients/1/schedule",
+        headers=caregiver_headers(1),
+        json={"title": "Old lunch", "scheduled_at": timestamp_in(-40)},
+    )
+
+    cues = client.get("/api/cues", headers=user_headers(1)).json()["cues"]
+
+    assert [cue["type"] for cue in cues] == ["schedule_due"]
+    assert cues[0]["title"] == "Now"
+    assert cues[0]["message"].startswith("It's time: Take morning tablets (")
+    assert cues[0]["source_ids"] == [f"schedule:{due['id']}"]
+    assert cues[0]["expires_at"] is not None
+    assert client.get("/api/cues", headers=user_headers(2)).json()["cues"] == []
+
+    dismissed = client.post(f"/api/cues/{cues[0]['id']}/dismiss", headers=user_headers(1))
+    assert dismissed.status_code == 200
+    after = client.get("/api/cues", headers=user_headers(1)).json()["cues"]
+    assert [cue["type"] for cue in after] == ["schedule_upcoming"]
+    assert after[0]["message"] == "Sarah visits at " + after[0]["message"].split(" at ", 1)[1]
+
+
+def test_contacts_list_only_people_with_a_valid_phone_in_the_wearers_profile(client: TestClient) -> None:
+    seed(client)
+    contacts = client.get("/api/contacts", headers=user_headers(1)).json()
+    assert [(c["name"], c["relationship"], c["phone"]) for c in contacts] == [("Sarah", "Daughter", "+971 50 123 4567")]
+    assert client.get("/api/contacts", headers=user_headers(2)).json() == []
+
+    bad = client.post(
+        "/api/caregiver/patients/1/people",
+        headers=caregiver_headers(1),
+        json={"name": "Omar", "relationship": "Son", "phone": "call me maybe"},
+    )
+    assert bad.status_code == 422
+
+    created = client.post(
+        "/api/caregiver/patients/1/people",
+        headers=caregiver_headers(1),
+        json={"name": "Omar", "relationship": "Son", "phone": "050-765 4321"},
+    )
+    assert created.status_code == 201
+    assert created.json()["phone"] == "050-765 4321"
+    assert len(client.get("/api/contacts", headers=user_headers(1)).json()) == 2
+
+    cleared = client.patch(
+        f"/api/caregiver/patients/1/people/{created.json()['id']}",
+        headers=caregiver_headers(1),
+        json={"phone": ""},
+    )
+    assert cleared.status_code == 200
+    assert cleared.json()["phone"] is None
+    assert len(client.get("/api/contacts", headers=user_headers(1)).json()) == 1

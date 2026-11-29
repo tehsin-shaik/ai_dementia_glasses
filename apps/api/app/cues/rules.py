@@ -34,6 +34,15 @@ def cooldown_delta() -> timedelta:
     return timedelta(minutes=configured_minutes("CUE_COOLDOWN_MINUTES", DEFAULT_COOLDOWN_MINUTES))
 
 
+DEFAULT_SCHEDULE_DUE_MINUTES = 10
+
+
+def schedule_due_delta() -> timedelta:
+    """How long a reminder stays on screen after its time; the alert is not nagging past this."""
+
+    return timedelta(minutes=configured_minutes("CUE_SCHEDULE_DUE_MINUTES", DEFAULT_SCHEDULE_DUE_MINUTES))
+
+
 def object_lookback_delta() -> timedelta:
     return timedelta(minutes=configured_minutes("CUE_OBJECT_LOOKBACK_MINUTES", DEFAULT_OBJECT_LOOKBACK_MINUTES))
 

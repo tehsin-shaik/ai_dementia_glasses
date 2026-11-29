@@ -111,7 +111,7 @@ def seed_demo_data(db: Session) -> dict[str, int | list[int]]:
                 ),
                 (time(10, 25), "Hallway", "preparing to leave", "Alex was preparing to leave."),
             ],
-            "person": ("Sarah", "Daughter"),
+            "person": ("Sarah", "Daughter", "+971 50 123 4567"),
             "schedule": [("Sarah visits", time(15, 30)), ("Dinner", time(18, 0))],
             "objects": [("keys", "Usually carried when leaving home"), ("wallet", None)],
             "key_location": "kitchen counter",
@@ -136,7 +136,7 @@ def seed_demo_data(db: Session) -> dict[str, int | list[int]]:
                 ),
                 (time(10, 32), "Hallway", "getting ready to leave", "Jordan was getting ready to leave."),
             ],
-            "person": ("Sarah", "Neighbor"),
+            "person": ("Sarah", "Neighbor", None),
             "schedule": [("Michael calls", time(16, 0)), ("Dinner", time(18, 30))],
             "objects": [("keys", "Usually kept near the bedroom desk"), ("phone", None)],
             "key_location": "bedroom desk",
@@ -169,8 +169,8 @@ def seed_demo_data(db: Session) -> dict[str, int | list[int]]:
             memories.append(saved.memory)
         memories_by_user.append(memories)
         consolidate_episodes(db, user.id)
-        person_name, relationship = patient["person"]
-        db.add(Person(user_id=user.id, name=person_name, relationship=relationship))
+        person_name, relationship, phone = patient["person"]
+        db.add(Person(user_id=user.id, name=person_name, relationship=relationship, phone=phone))
         db.add_all(
             [
                 ScheduleItem(

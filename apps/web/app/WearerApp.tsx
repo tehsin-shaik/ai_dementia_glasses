@@ -309,6 +309,25 @@ function parseGlassesModules(payload: unknown): GlassesModule[] {
   });
 }
 
+type Contact = { id: number; name: string; relationship: string; phone: string };
+
+function parseContacts(payload: unknown): Contact[] {
+  if (
+    !Array.isArray(payload) ||
+    !payload.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.id === "number" &&
+        typeof item.name === "string" &&
+        typeof item.relationship === "string" &&
+        typeof item.phone === "string",
+    )
+  ) {
+    return [];
+  }
+  return payload as Contact[];
+}
+
 function parseProactiveCues(payload: unknown): ProactiveCue[] {
   if (!isRecord(payload) || !Array.isArray(payload.cues)) {
     throw new Error("The proactive cue response was invalid.");
@@ -318,7 +337,7 @@ function parseProactiveCues(payload: unknown): ProactiveCue[] {
       (cue) =>
         isRecord(cue) &&
         typeof cue.id === "string" &&
-        ["schedule_upcoming", "recognized_person", "important_object"].includes(String(cue.type)) &&
+        ["schedule_upcoming", "schedule_due", "recognized_person", "important_object"].includes(String(cue.type)) &&
         typeof cue.title === "string" &&
         typeof cue.message === "string" &&
         typeof cue.priority === "number" &&
@@ -388,6 +407,7 @@ export default function WearerApp() {
   const [proactiveCuesEnabled, setProactiveCuesEnabled] = useState(true);
   const [proactiveCue, setProactiveCue] = useState<ProactiveCue | null>(null);
   const [glassesModules, setGlassesModules] = useState<GlassesModule[]>([]);
+  const [contacts, setContacts] = useState<Contact[]>([]);
   const [proactiveRefreshToken, setProactiveRefreshToken] = useState(0);
   const [rewindRefreshToken, setRewindRefreshToken] = useState(0);
   const hudRequestRef = useRef(0);
@@ -456,6 +476,27 @@ export default function WearerApp() {
   }, [activeUserId]);
 
   const enabledModules = glassesModules.filter((module) => module.enabled);
+  const moduleOn = (key: string) => glassesModules.length === 0 || enabledModules.some((module) => module.key === key);
+  const callsEnabled = moduleOn("calls");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setContacts([]);
+    if (!callsEnabled) return () => controller.abort();
+    (async () => {
+      try {
+        const response = await memoryCueFetch(`${API_URL}/api/contacts`, activeUserId, { signal: controller.signal });
+        if (!response.ok) return;
+        const parsed = parseContacts(await response.json());
+        if (!controller.signal.aborted) {
+          setContacts(parsed);
+        }
+      } catch {
+        // Calls are optional; the rest of the page works without the list.
+      }
+    })();
+    return () => controller.abort();
+  }, [activeUserId, callsEnabled]);
 
   useEffect(() => {
     setVoiceInputSupported(isVoiceInputSupported());
@@ -1196,6 +1237,22 @@ export default function WearerApp() {
           </nav>
         )}
 
+        {callsEnabled && contacts.length > 0 && (
+          <section className="calls-panel" aria-labelledby="calls-heading">
+            <h2 id="calls-heading">{language === "ar" ? "اتصل بأحبائك" : "Call a loved one"}</h2>
+            <ul className="calls-list">
+              {contacts.map((contact) => (
+                <li key={contact.id}>
+                  <a className="call-button" href={`tel:${contact.phone.replace(/[^+0-9]/g, "")}`}>
+                    <span className="call-name">{contact.name}</span>
+                    <span className="call-relationship">{contact.relationship}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section
           className="question-panel ask-panel"
           aria-labelledby="question-heading"
@@ -1351,7 +1408,8 @@ export default function WearerApp() {
             onRecognize={(file) => void recognizePerson(file)}
             onScanLabel={(label) => void scanObjectLabel(label)}
             isRecognizing={isRecognizingFace}
-            recognitionEnabled={glassesModules.length === 0 || enabledModules.some((module) => module.key === "recognition")}
+            recognitionEnabled={moduleOn("recognition")}
+            remindersEnabled={moduleOn("reminders")}
             hudState={hudState}
             hudAnswer={hudAnswer}
             hudError={hudError}

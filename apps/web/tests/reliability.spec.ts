@@ -668,3 +668,51 @@ test("caregiver module switches control which modules the wearer sees", async ({
   await expect(strip).toContainText("Familiar faces and labelled objects");
   await expect(strip).not.toContainText("Vital signs");
 });
+
+test("a due reminder alerts without the camera and loved ones get one-tap call buttons", async ({ page }) => {
+  let remindersOn = true;
+  let callsOn = true;
+  const moduleList = () => [
+    { key: "reminders", name: "Reminders and alerts", description: "On time.", availability: "browser", enabled: remindersOn },
+    { key: "calls", name: "Calls to loved ones", description: "Phone.", availability: "phone", enabled: callsOn },
+  ];
+  await page.route("**/api/**", async (route) => {
+    if (await fulfillPreflight(route)) return;
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (path === "/api/modules") {
+      return fulfillJson(route, moduleList());
+    }
+    if (path === "/api/contacts") {
+      return fulfillJson(route, [{ id: 1, name: "Sarah", relationship: "Daughter", phone: "+971 50 123 4567" }]);
+    }
+    if (request.method() === "GET" && path === "/api/cues") {
+      return fulfillJson(route, {
+        cues: [{ ...cue(), id: "schedule-due:101", type: "schedule_due", title: "Now", message: "It's time: Take morning tablets (8:45 AM).", priority: 90 }],
+      });
+    }
+    if (request.method() === "POST" && path === "/api/cues/present") {
+      return fulfillJson(route, { status: "presented", cue_id: "schedule-due:101", presented_at: new Date().toISOString() });
+    }
+    return fulfillJson(route, { detail: "Not found" }, 404);
+  });
+
+  await page.goto("/app");
+  const banner = page.getByTestId("reminder-banner");
+  await expect(banner).toBeVisible();
+  await expect(banner).toHaveAttribute("role", "alert");
+  await expect(banner).toContainText("It's time: Take morning tablets (8:45 AM).");
+  const call = page.getByRole("link", { name: /Sarah/ });
+  await expect(call).toHaveAttribute("href", "tel:+971501234567");
+  await expect(call).toContainText("Daughter");
+
+  remindersOn = false;
+  callsOn = false;
+  const modulesLoaded = page.waitForResponse((response) => response.url().endsWith("/api/modules"));
+  const cuesLoaded = page.waitForResponse((response) => response.url().endsWith("/api/cues"));
+  await page.reload();
+  await Promise.all([modulesLoaded, cuesLoaded]);
+  await page.waitForTimeout(300);
+  await expect(page.getByTestId("reminder-banner")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Sarah/ })).toHaveCount(0);
+});

@@ -48,6 +48,7 @@ MEMORY_COLUMNS = {
 TABLE_COLUMNS = {
     "memories": MEMORY_COLUMNS,
     "important_objects": {"label_token": "VARCHAR(32)"},
+    "people": {"phone": "VARCHAR(40)"},
 }
 
 

@@ -33,6 +33,7 @@ type GlassesSimulatorProps = {
   onScanLabel: (label: string | null) => void;
   isRecognizing: boolean;
   recognitionEnabled?: boolean;
+  remindersEnabled?: boolean;
   hudState: MemoryHudState;
   hudAnswer: string | null;
   hudError: string | null;
@@ -108,6 +109,30 @@ function statusLabel(status: CameraStatus): string {
   return labels[status];
 }
 
+function playReminderChime() {
+  try {
+    const AudioContextClass = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const context = new AudioContextClass();
+    const now = context.currentTime;
+    [0, 0.35].forEach((offset) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.2, now + offset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.3);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(now + offset);
+      oscillator.stop(now + offset + 0.32);
+    });
+    window.setTimeout(() => void context.close(), 1200);
+  } catch {
+    // Sound is a courtesy; browsers without audio or before a user gesture stay silent.
+  }
+}
+
 export default function GlassesSimulator({
   capturedFrame,
   capturedPreviewUrl,
@@ -122,6 +147,7 @@ export default function GlassesSimulator({
   onScanLabel,
   isRecognizing,
   recognitionEnabled = true,
+  remindersEnabled = true,
   hudState,
   hudAnswer,
   hudError,
@@ -306,7 +332,7 @@ export default function GlassesSimulator({
   const isStreamActive = Boolean(streamRef.current);
   const showLivePreview = isActive || isStarting || isStreamActive;
   const hasFrame = Boolean(capturedFrame && capturedPreviewUrl);
-  const visibleProactiveCue = isStreamActive && isPageVisible && hudState === "idle" && proactiveCue &&
+  const visibleProactiveCue = (isStreamActive || remindersEnabled) && isPageVisible && hudState === "idle" && proactiveCue &&
     (!proactiveCue.expires_at || new Date(proactiveCue.expires_at).getTime() > currentTime)
     ? proactiveCue
     : null;
@@ -319,11 +345,28 @@ export default function GlassesSimulator({
     return () => onProactiveCueVisibilityChange(null);
   }, [onProactiveCueVisibilityChange]);
 
+  const alertCueId = visibleProactiveCue?.type === "schedule_due" ? visibleProactiveCue.id : null;
+  useEffect(() => {
+    if (!alertCueId || !remindersEnabled) return;
+    playReminderChime();
+    navigator.vibrate?.([200, 100, 200]);
+  }, [alertCueId, remindersEnabled]);
+
   return (
     <section
       className={`camera-panel ${showLivePreview || hasFrame ? "is-on" : "is-off"}`}
       aria-labelledby="camera-heading"
     >
+      {visibleProactiveCue && !isStreamActive && (
+        <div
+          className={`reminder-banner ${visibleProactiveCue.type === "schedule_due" ? "is-due" : ""}`}
+          role={visibleProactiveCue.type === "schedule_due" ? "alert" : "status"}
+          data-testid="reminder-banner"
+        >
+          <span className="reminder-banner-title">{visibleProactiveCue.title}</span>
+          <span className="reminder-banner-message">{visibleProactiveCue.message}</span>
+        </div>
+      )}
       <div className="camera-panel-heading">
         <div>
           <p className="section-kicker">Glasses view</p>

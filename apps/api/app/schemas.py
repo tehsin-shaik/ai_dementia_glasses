@@ -85,16 +85,28 @@ class PersonResponse(BaseModel):
     name: str
     relationship: str
     face_enrolled: bool = False
+    phone: str | None = None
 
 
 class PersonCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     relationship: str = Field(min_length=1, max_length=120)
+    phone: str | None = Field(default=None, max_length=40)
 
 
 class PersonPatch(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
     relationship: str | None = Field(default=None, min_length=1, max_length=120)
+    phone: str | None = Field(default=None, max_length=40)
+
+
+class ContactResponse(BaseModel):
+    """A caregiver-listed person the wearer may call with one tap."""
+
+    id: int
+    name: str
+    relationship: str
+    phone: str
 
 
 class FaceEnrollmentStatus(BaseModel):

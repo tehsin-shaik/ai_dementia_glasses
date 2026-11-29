@@ -2,6 +2,8 @@
 
 from datetime import datetime
 
+import re
+
 from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -70,6 +72,20 @@ def _required_text(value: str, field_name: str, max_length: int) -> str:
             detail=f"{field_name} cannot exceed {max_length} characters.",
         )
     return cleaned
+
+
+PHONE_PATTERN = re.compile(r"^\+?[0-9][0-9 ()-]{5,38}$")
+
+
+def _phone_number(value: str | None) -> str | None:
+    """Keep only plausible dialable numbers; the wearer's call button uses them as tel: links."""
+
+    text = (value or "").strip()
+    if not text:
+        return None
+    if not PHONE_PATTERN.match(text):
+        raise HTTPException(status_code=422, detail="Phone number must contain only digits, spaces, +, - and brackets.")
+    return text
 
 
 def _optional_text(value: str | None, field_name: str, max_length: int) -> str | None:
@@ -158,6 +174,7 @@ def _person_response(db: Session, person: Person) -> PersonResponse:
         name=person.name,
         relationship=person.relationship,
         face_enrolled=_face_enrollment(db, person.id) is not None,
+        phone=person.phone,
     )
 
 
@@ -306,6 +323,7 @@ def create_person(
         user_id=patient_user_id,
         name=_required_text(payload.name, "Name", 120),
         relationship=_required_text(payload.relationship, "Relationship", 120),
+        phone=_phone_number(payload.phone),
     )
     db.add(person)
     db.commit()
@@ -327,6 +345,8 @@ def update_person(
         person.name = _required_text(fields["name"], "Name", 120)
     if fields.get("relationship") is not None:
         person.relationship = _required_text(fields["relationship"], "Relationship", 120)
+    if "phone" in fields:
+        person.phone = _phone_number(fields["phone"])
     db.commit()
     return _person_response(db, person)
 

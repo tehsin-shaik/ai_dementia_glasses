@@ -17,6 +17,7 @@ from ..models import (
 )
 from ..query_service import format_time
 from .rules import (
+    schedule_due_delta,
     cooldown_delta,
     is_leaving_activity,
     is_recent,
@@ -151,6 +152,7 @@ class CueEngine:
     def _candidates(self, db: Session, user_id: int, now: datetime) -> list[ProactiveCue]:
         candidates = [
             *self._recognized_person_cues(db, user_id, now),
+            *self._schedule_due_cues(db, user_id, now),
             *self._schedule_cues(db, user_id, now),
             *self._important_object_cues(db, user_id, now),
         ]
@@ -181,6 +183,31 @@ class CueEngine:
                 priority=50,
                 source_ids=[f"schedule:{item.id}"],
                 expires_at=item.scheduled_at,
+            )
+            for item in items
+        ]
+
+    def _schedule_due_cues(self, db: Session, user_id: int, now: datetime) -> list[ProactiveCue]:
+        """A reminder whose time has just arrived; shown with sound, then expires after the grace window."""
+
+        items = db.scalars(
+            select(ScheduleItem)
+            .where(
+                ScheduleItem.user_id == user_id,
+                ScheduleItem.scheduled_at <= now,
+                ScheduleItem.scheduled_at >= now - schedule_due_delta(),
+            )
+            .order_by(ScheduleItem.scheduled_at.desc(), ScheduleItem.id)
+        )
+        return [
+            ProactiveCue(
+                id=f"schedule-due:{item.id}",
+                type="schedule_due",
+                title="Now",
+                message=f"It's time: {item.title} ({format_time(item.scheduled_at)}).",
+                priority=90,
+                source_ids=[f"schedule:{item.id}"],
+                expires_at=item.scheduled_at + schedule_due_delta(),
             )
             for item in items
         ]

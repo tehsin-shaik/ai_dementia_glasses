@@ -5766,3 +5766,69 @@ h3 { text-wrap: balance; }
   border-radius: 0.5rem;
   padding: 0.25rem;
 }
+
+.reminder-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(255, 196, 61, 0.18);
+  border: 1px solid rgba(214, 150, 0, 0.35);
+  font-size: 1.1rem;
+}
+
+.reminder-banner.is-due {
+  background: rgba(255, 120, 80, 0.16);
+  border-color: rgba(214, 80, 40, 0.4);
+}
+
+.reminder-banner-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.calls-panel {
+  margin: 0 0 1.25rem;
+}
+
+.calls-panel h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.6rem;
+}
+
+.calls-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.call-button {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 10rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 1rem;
+  background: #1f7a5a;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.call-button:hover,
+.call-button:focus-visible {
+  background: #176247;
+}
+
+.call-relationship {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}

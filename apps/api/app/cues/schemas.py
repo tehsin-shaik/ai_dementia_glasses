@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
-CueType = Literal["schedule_upcoming", "recognized_person", "important_object"]
+CueType = Literal["schedule_upcoming", "schedule_due", "recognized_person", "important_object"]
 
 
 class ProactiveCue(BaseModel):

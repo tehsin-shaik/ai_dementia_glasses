@@ -16,7 +16,7 @@ export type QueryEvidence = {
 
 export type ProactiveCue = {
   id: string;
-  type: "schedule_upcoming" | "recognized_person" | "important_object";
+  type: "schedule_upcoming" | "schedule_due" | "recognized_person" | "important_object";
   title: string;
   message: string;
   priority: number;

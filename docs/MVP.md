@@ -158,6 +158,12 @@ Stage 10 gives the `recognition` module its second half: objects a caregiver has
 
 With the camera on, the wearer chooses **What is this?**. The browser decodes the QR code locally (`jsqr`) and sends only the decoded text to `POST /api/objects/scan`, scoped to the selected profile. The answer repeats the caregiver-entered name and notes, plus the latest saved sighting when one exists ("This is your keys. Last recorded on the kitchen counter at 10:18 AM."). A label from another profile, an unrelated QR code, or no code in view all produce an unknown answer; no object is ever guessed from appearance. **Who is this?** and **What is this?** are hidden when the caregiver switches the `recognition` module off.
 
+## Reminders, Alerts, and Calls to Loved Ones
+
+Schedule items already produce a *Coming up* cue shortly before their time. When an item's time arrives, `GET /api/cues` returns a higher-priority `schedule_due` cue ("It's time: Take morning tablets (8:45 AM).") for `CUE_SCHEDULE_DUE_MINUTES` (default 10) after the scheduled time, then it expires on its own. On `/app` the due cue is shown as an alert banner even while the camera is off, with a short browser chime and, on phones that support it, a vibration. Dismissing it reveals the next cue. The banner and sound disappear when the caregiver switches the *Reminders and alerts* module off.
+
+People in the caregiver **People** section may have an optional phone number (`phone`, digits with `+ ( ) - .` and spaces). `GET /api/contacts` lists the selected profile's people that have one; `/app` renders them under **Call a loved one** as `tel:` links, so on a phone one tap opens the dialler with the caregiver-entered number. No call is placed from the browser itself and no number is inferred. The section is hidden when the *Calls to loved ones* module is off.
+
 ## Approved Known-Person Recognition
 
 Stage 7 adds opt-in recognition for people already present in a patient's caregiver-managed `Person` records. A caregiver with `manage_people` permission uploads a reference image containing exactly one face. The local API converts it to a pretrained dlib 128-dimensional ResNet embedding through the `dlib-bin` runtime and `face-recognition-models` package, then stores only that derived embedding in a patient-scoped enrollment row.

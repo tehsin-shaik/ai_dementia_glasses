@@ -41,6 +41,7 @@ type Person = {
   name: string;
   relationship: string;
   face_enrolled: boolean;
+  phone?: string | null;
 };
 
 type ImportantObject = {
@@ -249,7 +250,8 @@ function parsePeople(payload: unknown): Person[] {
         typeof person.id === "number" &&
         typeof person.name === "string" &&
         typeof person.relationship === "string" &&
-        typeof person.face_enrolled === "boolean",
+        typeof person.face_enrolled === "boolean" &&
+        (person.phone === undefined || person.phone === null || typeof person.phone === "string"),
     )
   ) {
     throw new Error("The people list returned an invalid response.");
@@ -366,6 +368,7 @@ export default function CaregiverPage() {
   const [faceFiles, setFaceFiles] = useState<Record<number, File | null>>({});
   const [personName, setPersonName] = useState("");
   const [personRelationship, setPersonRelationship] = useState("");
+  const [personPhone, setPersonPhone] = useState("");
   const [objectName, setObjectName] = useState("");
   const [objectNotes, setObjectNotes] = useState("");
   const [scheduleTitle, setScheduleTitle] = useState("");
@@ -746,13 +749,14 @@ export default function CaregiverPage() {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: personName, relationship: personRelationship }),
+        body: JSON.stringify({ name: personName, relationship: personRelationship, phone: personPhone || null }),
       },
       "Person added.",
     );
     if (saved) {
       setPersonName("");
       setPersonRelationship("");
+      setPersonPhone("");
       reloadPatient(scope);
     }
   }
@@ -768,7 +772,7 @@ export default function CaregiverPage() {
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: person.name, relationship: person.relationship }),
+        body: JSON.stringify({ name: person.name, relationship: person.relationship, phone: person.phone || null }),
       },
       "Person updated.",
     );
@@ -1108,6 +1112,16 @@ export default function CaregiverPage() {
               disabled={!canManagePeople || savingKey !== null}
             />
           </label>
+          <label>
+            <span>Phone (optional)</span>
+            <input
+              type="tel"
+              value={personPhone}
+              onChange={(event) => setPersonPhone(event.target.value)}
+              placeholder="+971 50 123 4567"
+              disabled={!canManagePeople || savingKey !== null}
+            />
+          </label>
           <button className="secondary-button" type="submit" disabled={!canManagePeople || savingKey !== null}>
             Add person
           </button>
@@ -1122,6 +1136,16 @@ export default function CaregiverPage() {
                   disabled={!canManagePeople || savingKey !== null}
                   onChange={(event) =>
                     setPeople(people.map((item) => (item.id === person.id ? { ...item, name: event.target.value } : item)))
+                  }
+                />
+                <input
+                  aria-label="Phone"
+                  type="tel"
+                  placeholder="Phone for one-tap calls"
+                  value={person.phone ?? ""}
+                  disabled={!canManagePeople || savingKey !== null}
+                  onChange={(event) =>
+                    setPeople(people.map((item) => (item.id === person.id ? { ...item, phone: event.target.value } : item)))
                   }
                 />
                 <input
