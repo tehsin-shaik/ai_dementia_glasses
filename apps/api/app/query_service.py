@@ -1,6 +1,7 @@
 """Deterministic intent matching and grounded answer generation."""
 
 from datetime import date, datetime, time, timedelta
+import os
 import re
 
 from sqlalchemy.orm import Session
@@ -9,13 +10,15 @@ from . import arabic_text
 from .correction_service import latest_correction
 from .episode_service import grounded_episode_titles
 from .formatting import format_time, media_url
-from .models import Memory
+from .intent_model import classify
+from .models import Memory, Person
 from .retrieval_service import (
     find_person,
     known_object_names,
     latest_activity_memory,
     latest_object_observation,
     memories_for_day,
+    people_for_user,
     schedule_for_day,
 )
 from .schemas import Intent, Language, QueryEvidence, QueryResponse
@@ -53,6 +56,9 @@ PERSON_TRAILING_WORDS = {"again", "please", "now", "to", "me", "مرة", "أخر
 PERSON_TERMS_AR = ("من هي", "من هو", "من تكون", "من يكون")
 
 PAST_TENSE_TERMS = {"was", "did", "كنت"}
+# "Did I take my medicine?" is a yes/no check, not a request to locate something.
+YES_NO_STARTS = {"did", "هل"}
+FIRST_PERSON_TERMS = {"i", "im", "me", "كنت", "أفعل", "افعل", "أعمل", "اعمل", "أسوي", "اسوي", "نشاطي", "فعلت", "سويت", "عملت", "أعمله", "أفعله"}
 DAY_SUMMARY_VERBS = {"did", "فعلت"}
 TODAY_TERMS = {"today", "اليوم"}
 CLOCK_TIME_PATTERN = re.compile(
@@ -120,7 +126,48 @@ def asks_about_a_clock_time(question: str) -> bool:
 
 
 def detect_intent(question: str) -> Intent:
-    """Classify a question without needing database context."""
+    """Classify a question without needing database context.
+
+    The learned model (apps/api/app/intent_model.py) reads the wording; `apply_vetoes` then keeps
+    it honest with a few deterministic checks. Setting MEMORYCUE_INTENT=rules restores the original
+    hand-written classifier (used by research/retrieval to compare the two).
+    """
+
+    if os.environ.get("MEMORYCUE_INTENT") == "rules":
+        return rule_intent(question)
+    normalized = normalize_question(question)
+    if not normalized:
+        return "unknown"
+    intent, _ = classify(normalized)
+    return apply_vetoes(question, intent)
+
+
+def apply_vetoes(question: str, intent: Intent) -> Intent:
+    """Deterministic limits on a predicted intent.
+
+    Advice/future wording and yes/no checks are never recall; the activity intents must be about the
+    wearer ("I") and are split by whether a clock time is actually present, since the time itself is
+    resolved by rules later.
+    """
+
+    if intent == "unknown":
+        return "unknown"
+    tokens = set(normalize_question(question).split())
+    if intent != "schedule" and tokens & NON_RECALL_TERMS:
+        return "unknown"
+    if intent in ("recent_activity", "time_anchored_activity"):
+        if not tokens & FIRST_PERSON_TERMS:
+            return "unknown"
+        return "time_anchored_activity" if asks_about_a_clock_time(question) else "recent_activity"
+    if intent == "object_location" and (
+        tokens & YES_NO_STARTS and not (tokens & LOCATION_TERMS_EN or tokens & LOCATION_TERMS_AR)
+    ):
+        return "unknown"
+    return intent
+
+
+def rule_intent(question: str) -> Intent:
+    """The original hand-written classifier, kept as the baseline for research/retrieval."""
 
     normalized = normalize_question(question)
     tokens = set(normalized.split())
@@ -228,6 +275,20 @@ def resolve_person_name(question: str) -> str | None:
     return " ".join(words) or None
 
 
+def mentioned_person(db: Session, user_id: int, question: str) -> Person | None:
+    """The one caregiver-entered person named in the question, in English or Arabic; None if unsure."""
+
+    tokens = set(normalize_question(question).split())
+    matches = []
+    for person in people_for_user(db, user_id):
+        first = normalize_question(person.name).split()
+        if not first:
+            continue
+        if set(first) <= tokens or arabic_text.name(first[0]) in tokens:
+            matches.append(person)
+    return matches[0] if len(matches) == 1 else None
+
+
 def answer_question(
     db: Session,
     user_id: int,
@@ -324,10 +385,9 @@ def answer_question(
         )
 
     if intent == "person_lookup":
+        # A name spelled out after "who is" must match as asked; otherwise look for one saved person in the wording.
         person_name = resolve_person_name(question)
-        if person_name is None:
-            return unknown_response(language)
-        person = find_person(db, user_id, person_name)
+        person = find_person(db, user_id, person_name) if person_name else mentioned_person(db, user_id, question)
         if person is None:
             return unknown_response(language)
         if language == "ar":

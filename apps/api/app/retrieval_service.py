@@ -77,6 +77,10 @@ def find_person(db: Session, user_id: int, name: str) -> Person | None:
     )
 
 
+def people_for_user(db: Session, user_id: int) -> list[Person]:
+    return list(db.scalars(select(Person).where(Person.user_id == user_id).order_by(Person.id)))
+
+
 def schedule_for_day(db: Session, user_id: int, day: date) -> list[ScheduleItem]:
     start, end = day_bounds(day)
     return list(

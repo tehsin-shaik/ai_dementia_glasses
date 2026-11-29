@@ -1,0 +1,1094 @@
+[
+ {
+  "question": "Where are my bag?",
+  "probabilities": {
+   "object_location": 0.992902,
+   "person_lookup": 0.00032,
+   "recent_activity": 0.000199,
+   "schedule": 0.000456,
+   "time_anchored_activity": 0.000276,
+   "today_recall": 0.000371,
+   "unknown": 0.005476
+  }
+ },
+ {
+  "question": "Where did I put my bag?",
+  "probabilities": {
+   "object_location": 0.935753,
+   "person_lookup": 0.001125,
+   "recent_activity": 0.003508,
+   "schedule": 0.000937,
+   "time_anchored_activity": 0.002383,
+   "today_recall": 0.004943,
+   "unknown": 0.051351
+  }
+ },
+ {
+  "question": "I can't find my hat",
+  "probabilities": {
+   "object_location": 0.932425,
+   "person_lookup": 0.009694,
+   "recent_activity": 0.00864,
+   "schedule": 0.011278,
+   "time_anchored_activity": 0.00668,
+   "today_recall": 0.009345,
+   "unknown": 0.021937
+  }
+ },
+ {
+  "question": "Any idea where my wallet went?",
+  "probabilities": {
+   "object_location": 0.945482,
+   "person_lookup": 0.004377,
+   "recent_activity": 0.003263,
+   "schedule": 0.007413,
+   "time_anchored_activity": 0.002762,
+   "today_recall": 0.00385,
+   "unknown": 0.032853
+  }
+ },
+ {
+  "question": "Help me find my phone",
+  "probabilities": {
+   "object_location": 0.893275,
+   "person_lookup": 0.019548,
+   "recent_activity": 0.005505,
+   "schedule": 0.006103,
+   "time_anchored_activity": 0.004092,
+   "today_recall": 0.016896,
+   "unknown": 0.054581
+  }
+ },
+ {
+  "question": "My watch, where are they?",
+  "probabilities": {
+   "object_location": 0.985175,
+   "person_lookup": 0.001031,
+   "recent_activity": 0.000481,
+   "schedule": 0.001278,
+   "time_anchored_activity": 0.000782,
+   "today_recall": 0.000968,
+   "unknown": 0.010287
+  }
+ },
+ {
+  "question": "Can you find my phone?",
+  "probabilities": {
+   "object_location": 0.935329,
+   "person_lookup": 0.006599,
+   "recent_activity": 0.002174,
+   "schedule": 0.004811,
+   "time_anchored_activity": 0.003854,
+   "today_recall": 0.005949,
+   "unknown": 0.041284
+  }
+ },
+ {
+  "question": "Where did I last see my medicine box?",
+  "probabilities": {
+   "object_location": 0.962364,
+   "person_lookup": 0.001922,
+   "recent_activity": 0.003386,
+   "schedule": 0.001211,
+   "time_anchored_activity": 0.001586,
+   "today_recall": 0.003938,
+   "unknown": 0.025593
+  }
+ },
+ {
+  "question": "Is my medicine box in the kitchen?",
+  "probabilities": {
+   "object_location": 0.85459,
+   "person_lookup": 0.021458,
+   "recent_activity": 0.005007,
+   "schedule": 0.01673,
+   "time_anchored_activity": 0.005884,
+   "today_recall": 0.008256,
+   "unknown": 0.088075
+  }
+ },
+ {
+  "question": "Show me where my wallet are",
+  "probabilities": {
+   "object_location": 0.960024,
+   "person_lookup": 0.004143,
+   "recent_activity": 0.001505,
+   "schedule": 0.001627,
+   "time_anchored_activity": 0.001469,
+   "today_recall": 0.003364,
+   "unknown": 0.027868
+  }
+ },
+ {
+  "question": "Where are the remote?",
+  "probabilities": {
+   "object_location": 0.924722,
+   "person_lookup": 0.00264,
+   "recent_activity": 0.00232,
+   "schedule": 0.003405,
+   "time_anchored_activity": 0.002625,
+   "today_recall": 0.002959,
+   "unknown": 0.061328
+  }
+ },
+ {
+  "question": "Where are my book right now?",
+  "probabilities": {
+   "object_location": 0.917721,
+   "person_lookup": 0.00345,
+   "recent_activity": 0.006449,
+   "schedule": 0.002235,
+   "time_anchored_activity": 0.002103,
+   "today_recall": 0.003715,
+   "unknown": 0.064327
+  }
+ },
+ {
+  "question": "Where did the umbrella go?",
+  "probabilities": {
+   "object_location": 0.870263,
+   "person_lookup": 0.004359,
+   "recent_activity": 0.006606,
+   "schedule": 0.004049,
+   "time_anchored_activity": 0.003645,
+   "today_recall": 0.015071,
+   "unknown": 0.096008
+  }
+ },
+ {
+  "question": "I can't remember where my medicine box are",
+  "probabilities": {
+   "object_location": 0.966874,
+   "person_lookup": 0.00499,
+   "recent_activity": 0.001791,
+   "schedule": 0.002403,
+   "time_anchored_activity": 0.001901,
+   "today_recall": 0.002789,
+   "unknown": 0.019252
+  }
+ },
+ {
+  "question": "Where did I last leave my keys?",
+  "probabilities": {
+   "object_location": 0.97854,
+   "person_lookup": 0.000849,
+   "recent_activity": 0.00251,
+   "schedule": 0.001049,
+   "time_anchored_activity": 0.000959,
+   "today_recall": 0.002353,
+   "unknown": 0.013741
+  }
+ },
+ {
+  "question": "أين وضعت نظارتي؟",
+  "probabilities": {
+   "object_location": 0.957559,
+   "person_lookup": 0.006759,
+   "recent_activity": 0.00299,
+   "schedule": 0.005087,
+   "time_anchored_activity": 0.002725,
+   "today_recall": 0.00313,
+   "unknown": 0.02175
+  }
+ },
+ {
+  "question": "ساعدني أجد جوالي",
+  "probabilities": {
+   "object_location": 0.896795,
+   "person_lookup": 0.019077,
+   "recent_activity": 0.006967,
+   "schedule": 0.021398,
+   "time_anchored_activity": 0.008859,
+   "today_recall": 0.011419,
+   "unknown": 0.035487
+  }
+ },
+ {
+  "question": "ضيعت قبعتي",
+  "probabilities": {
+   "object_location": 0.860075,
+   "person_lookup": 0.026579,
+   "recent_activity": 0.012708,
+   "schedule": 0.022816,
+   "time_anchored_activity": 0.00754,
+   "today_recall": 0.013184,
+   "unknown": 0.057097
+  }
+ },
+ {
+  "question": "أين هاتفي الآن؟",
+  "probabilities": {
+   "object_location": 0.780268,
+   "person_lookup": 0.010695,
+   "recent_activity": 0.024312,
+   "schedule": 0.010459,
+   "time_anchored_activity": 0.007341,
+   "today_recall": 0.013789,
+   "unknown": 0.153137
+  }
+ },
+ {
+  "question": "أين تركت ساعتي آخر مرة؟",
+  "probabilities": {
+   "object_location": 0.922505,
+   "person_lookup": 0.01793,
+   "recent_activity": 0.004262,
+   "schedule": 0.01068,
+   "time_anchored_activity": 0.006711,
+   "today_recall": 0.004827,
+   "unknown": 0.033086
+  }
+ },
+ {
+  "question": "What was I doing?",
+  "probabilities": {
+   "object_location": 0.000113,
+   "person_lookup": 9.3e-05,
+   "recent_activity": 0.958654,
+   "schedule": 0.000658,
+   "time_anchored_activity": 0.039043,
+   "today_recall": 0.000108,
+   "unknown": 0.001332
+  }
+ },
+ {
+  "question": "What did I do just now?",
+  "probabilities": {
+   "object_location": 0.00292,
+   "person_lookup": 0.001785,
+   "recent_activity": 0.964528,
+   "schedule": 0.000726,
+   "time_anchored_activity": 0.0036,
+   "today_recall": 0.013096,
+   "unknown": 0.013345
+  }
+ },
+ {
+  "question": "what was i doing earlier",
+  "probabilities": {
+   "object_location": 0.004019,
+   "person_lookup": 0.004003,
+   "recent_activity": 0.925471,
+   "schedule": 0.006515,
+   "time_anchored_activity": 0.03226,
+   "today_recall": 0.006179,
+   "unknown": 0.021553
+  }
+ },
+ {
+  "question": "What was I doing?? I forgot",
+  "probabilities": {
+   "object_location": 0.001766,
+   "person_lookup": 0.001493,
+   "recent_activity": 0.962607,
+   "schedule": 0.005234,
+   "time_anchored_activity": 0.016756,
+   "today_recall": 0.001142,
+   "unknown": 0.011003
+  }
+ },
+ {
+  "question": "What did I do a moment ago?",
+  "probabilities": {
+   "object_location": 0.008314,
+   "person_lookup": 0.005213,
+   "recent_activity": 0.925584,
+   "schedule": 0.003633,
+   "time_anchored_activity": 0.006913,
+   "today_recall": 0.018156,
+   "unknown": 0.032187
+  }
+ },
+ {
+  "question": "نسيت ماذا كنت أفعل",
+  "probabilities": {
+   "object_location": 0.005751,
+   "person_lookup": 0.005312,
+   "recent_activity": 0.951076,
+   "schedule": 0.004554,
+   "time_anchored_activity": 0.0114,
+   "today_recall": 0.004932,
+   "unknown": 0.016976
+  }
+ },
+ {
+  "question": "What was I doing at ten?",
+  "probabilities": {
+   "object_location": 0.000189,
+   "person_lookup": 0.000173,
+   "recent_activity": 0.021667,
+   "schedule": 0.000761,
+   "time_anchored_activity": 0.97509,
+   "today_recall": 0.000147,
+   "unknown": 0.001973
+  }
+ },
+ {
+  "question": "At 9:30 what was I doing?",
+  "probabilities": {
+   "object_location": 8.3e-05,
+   "person_lookup": 7.9e-05,
+   "recent_activity": 0.00572,
+   "schedule": 0.000386,
+   "time_anchored_activity": 0.991661,
+   "today_recall": 3.1e-05,
+   "unknown": 0.002041
+  }
+ },
+ {
+  "question": "Was I cooking at 7 pm?",
+  "probabilities": {
+   "object_location": 0.003827,
+   "person_lookup": 0.002626,
+   "recent_activity": 0.002929,
+   "schedule": 0.003766,
+   "time_anchored_activity": 0.966631,
+   "today_recall": 0.000639,
+   "unknown": 0.019582
+  }
+ },
+ {
+  "question": "Remind me what I did at 10 o'clock",
+  "probabilities": {
+   "object_location": 0.007066,
+   "person_lookup": 0.007033,
+   "recent_activity": 0.010935,
+   "schedule": 0.002382,
+   "time_anchored_activity": 0.927931,
+   "today_recall": 0.015612,
+   "unknown": 0.029042
+  }
+ },
+ {
+  "question": "Do you know what I did at 9:30?",
+  "probabilities": {
+   "object_location": 0.00339,
+   "person_lookup": 0.003063,
+   "recent_activity": 0.001857,
+   "schedule": 0.000828,
+   "time_anchored_activity": 0.971607,
+   "today_recall": 0.001839,
+   "unknown": 0.017416
+  }
+ },
+ {
+  "question": "What was I up to around 11am today",
+  "probabilities": {
+   "object_location": 0.002063,
+   "person_lookup": 0.004131,
+   "recent_activity": 0.010409,
+   "schedule": 0.015973,
+   "time_anchored_activity": 0.940184,
+   "today_recall": 0.018551,
+   "unknown": 0.008688
+  }
+ },
+ {
+  "question": "What was I doing by 10 AM?",
+  "probabilities": {
+   "object_location": 0.001751,
+   "person_lookup": 0.001939,
+   "recent_activity": 0.06748,
+   "schedule": 0.006612,
+   "time_anchored_activity": 0.896447,
+   "today_recall": 0.000828,
+   "unknown": 0.024943
+  }
+ },
+ {
+  "question": "What was I doing when it was 8?",
+  "probabilities": {
+   "object_location": 0.002456,
+   "person_lookup": 0.000791,
+   "recent_activity": 0.079591,
+   "schedule": 0.008631,
+   "time_anchored_activity": 0.878635,
+   "today_recall": 0.000681,
+   "unknown": 0.029216
+  }
+ },
+ {
+  "question": "What did I do at quarter to nine today?",
+  "probabilities": {
+   "object_location": 0.005104,
+   "person_lookup": 0.00443,
+   "recent_activity": 0.006476,
+   "schedule": 0.014312,
+   "time_anchored_activity": 0.89379,
+   "today_recall": 0.056933,
+   "unknown": 0.018956
+  }
+ },
+ {
+  "question": "What was I doing near 10 o'clock?",
+  "probabilities": {
+   "object_location": 0.002503,
+   "person_lookup": 0.003186,
+   "recent_activity": 0.023946,
+   "schedule": 0.004828,
+   "time_anchored_activity": 0.929351,
+   "today_recall": 0.001417,
+   "unknown": 0.034768
+  }
+ },
+ {
+  "question": "ما الذي كنت أفعله الساعة ٩؟",
+  "probabilities": {
+   "object_location": 0.005639,
+   "person_lookup": 0.005911,
+   "recent_activity": 0.043718,
+   "schedule": 0.005725,
+   "time_anchored_activity": 0.92136,
+   "today_recall": 0.004885,
+   "unknown": 0.012762
+  }
+ },
+ {
+  "question": "ماذا كنت أعمل الساعة العاشرة صباحا؟",
+  "probabilities": {
+   "object_location": 0.002661,
+   "person_lookup": 0.003306,
+   "recent_activity": 0.013703,
+   "schedule": 0.002886,
+   "time_anchored_activity": 0.968099,
+   "today_recall": 0.002456,
+   "unknown": 0.006888
+  }
+ },
+ {
+  "question": "ما الذي كنت أعمله العاشرة والنصف؟",
+  "probabilities": {
+   "object_location": 0.009653,
+   "person_lookup": 0.01154,
+   "recent_activity": 0.055396,
+   "schedule": 0.008407,
+   "time_anchored_activity": 0.89398,
+   "today_recall": 0.008063,
+   "unknown": 0.012961
+  }
+ },
+ {
+  "question": "What did I get up to today?",
+  "probabilities": {
+   "object_location": 0.006251,
+   "person_lookup": 0.002843,
+   "recent_activity": 0.019022,
+   "schedule": 0.019919,
+   "time_anchored_activity": 0.011473,
+   "today_recall": 0.914778,
+   "unknown": 0.025714
+  }
+ },
+ {
+  "question": "What did I already do today?",
+  "probabilities": {
+   "object_location": 0.003861,
+   "person_lookup": 0.001571,
+   "recent_activity": 0.007858,
+   "schedule": 0.015066,
+   "time_anchored_activity": 0.008282,
+   "today_recall": 0.932742,
+   "unknown": 0.03062
+  }
+ },
+ {
+  "question": "What did I do this morning today?",
+  "probabilities": {
+   "object_location": 0.000496,
+   "person_lookup": 0.000434,
+   "recent_activity": 0.000975,
+   "schedule": 0.004372,
+   "time_anchored_activity": 0.003992,
+   "today_recall": 0.988396,
+   "unknown": 0.001335
+  }
+ },
+ {
+  "question": "What have I done this morning?",
+  "probabilities": {
+   "object_location": 0.009598,
+   "person_lookup": 0.00723,
+   "recent_activity": 0.011504,
+   "schedule": 0.016514,
+   "time_anchored_activity": 0.009807,
+   "today_recall": 0.929019,
+   "unknown": 0.016329
+  }
+ },
+ {
+  "question": "ماذا حدث معي اليوم؟",
+  "probabilities": {
+   "object_location": 0.00551,
+   "person_lookup": 0.00472,
+   "recent_activity": 0.004627,
+   "schedule": 0.02859,
+   "time_anchored_activity": 0.004228,
+   "today_recall": 0.92774,
+   "unknown": 0.024585
+  }
+ },
+ {
+  "question": "What do I have today?",
+  "probabilities": {
+   "object_location": 0.001474,
+   "person_lookup": 0.001189,
+   "recent_activity": 0.002377,
+   "schedule": 0.92147,
+   "time_anchored_activity": 0.002555,
+   "today_recall": 0.052129,
+   "unknown": 0.018808
+  }
+ },
+ {
+  "question": "What's on today?",
+  "probabilities": {
+   "object_location": 0.000288,
+   "person_lookup": 0.000864,
+   "recent_activity": 0.000374,
+   "schedule": 0.977749,
+   "time_anchored_activity": 0.001045,
+   "today_recall": 0.014034,
+   "unknown": 0.005644
+  }
+ },
+ {
+  "question": "When is Noor coming?",
+  "probabilities": {
+   "object_location": 0.004911,
+   "person_lookup": 0.024558,
+   "recent_activity": 0.001508,
+   "schedule": 0.951196,
+   "time_anchored_activity": 0.005678,
+   "today_recall": 0.00216,
+   "unknown": 0.009989
+  }
+ },
+ {
+  "question": "What's on my schedule today?",
+  "probabilities": {
+   "object_location": 0.001173,
+   "person_lookup": 0.00071,
+   "recent_activity": 0.000311,
+   "schedule": 0.991643,
+   "time_anchored_activity": 0.000448,
+   "today_recall": 0.00358,
+   "unknown": 0.002134
+  }
+ },
+ {
+  "question": "What's coming up today?",
+  "probabilities": {
+   "object_location": 0.000745,
+   "person_lookup": 0.000535,
+   "recent_activity": 0.001377,
+   "schedule": 0.981498,
+   "time_anchored_activity": 0.001468,
+   "today_recall": 0.011319,
+   "unknown": 0.003058
+  }
+ },
+ {
+  "question": "Is Sam visiting today?",
+  "probabilities": {
+   "object_location": 0.00231,
+   "person_lookup": 0.01661,
+   "recent_activity": 0.000741,
+   "schedule": 0.947516,
+   "time_anchored_activity": 0.002743,
+   "today_recall": 0.011238,
+   "unknown": 0.018842
+  }
+ },
+ {
+  "question": "What do I have planned?",
+  "probabilities": {
+   "object_location": 0.008754,
+   "person_lookup": 0.00519,
+   "recent_activity": 0.014901,
+   "schedule": 0.907774,
+   "time_anchored_activity": 0.003266,
+   "today_recall": 0.004699,
+   "unknown": 0.055417
+  }
+ },
+ {
+  "question": "هل عندي موعد اليوم؟",
+  "probabilities": {
+   "object_location": 0.0099,
+   "person_lookup": 0.010345,
+   "recent_activity": 0.002826,
+   "schedule": 0.922872,
+   "time_anchored_activity": 0.002834,
+   "today_recall": 0.015102,
+   "unknown": 0.036121
+  }
+ },
+ {
+  "question": "متى تزورني مايا؟",
+  "probabilities": {
+   "object_location": 0.010312,
+   "person_lookup": 0.030389,
+   "recent_activity": 0.00631,
+   "schedule": 0.915448,
+   "time_anchored_activity": 0.004401,
+   "today_recall": 0.007885,
+   "unknown": 0.025254
+  }
+ },
+ {
+  "question": "Who is Noor?",
+  "probabilities": {
+   "object_location": 0.00034,
+   "person_lookup": 0.991011,
+   "recent_activity": 0.000279,
+   "schedule": 0.001686,
+   "time_anchored_activity": 0.000464,
+   "today_recall": 0.000347,
+   "unknown": 0.005872
+  }
+ },
+ {
+  "question": "Noor, who is she?",
+  "probabilities": {
+   "object_location": 0.002881,
+   "person_lookup": 0.954479,
+   "recent_activity": 0.001292,
+   "schedule": 0.005706,
+   "time_anchored_activity": 0.001682,
+   "today_recall": 0.001577,
+   "unknown": 0.032383
+  }
+ },
+ {
+  "question": "Remind me who Sarah is",
+  "probabilities": {
+   "object_location": 0.00377,
+   "person_lookup": 0.966116,
+   "recent_activity": 0.003691,
+   "schedule": 0.004231,
+   "time_anchored_activity": 0.002293,
+   "today_recall": 0.003368,
+   "unknown": 0.01653
+  }
+ },
+ {
+  "question": "How do I know Noor?",
+  "probabilities": {
+   "object_location": 0.00566,
+   "person_lookup": 0.940344,
+   "recent_activity": 0.005141,
+   "schedule": 0.004636,
+   "time_anchored_activity": 0.00681,
+   "today_recall": 0.00561,
+   "unknown": 0.031799
+  }
+ },
+ {
+  "question": "Is Noor family?",
+  "probabilities": {
+   "object_location": 0.00567,
+   "person_lookup": 0.935228,
+   "recent_activity": 0.002534,
+   "schedule": 0.014266,
+   "time_anchored_activity": 0.003482,
+   "today_recall": 0.004379,
+   "unknown": 0.034441
+  }
+ },
+ {
+  "question": "Which one is Maya?",
+  "probabilities": {
+   "object_location": 0.011452,
+   "person_lookup": 0.919917,
+   "recent_activity": 0.005448,
+   "schedule": 0.01591,
+   "time_anchored_activity": 0.001941,
+   "today_recall": 0.005262,
+   "unknown": 0.040069
+  }
+ },
+ {
+  "question": "Maya?",
+  "probabilities": {
+   "object_location": 0.004694,
+   "person_lookup": 0.795495,
+   "recent_activity": 0.003789,
+   "schedule": 0.015231,
+   "time_anchored_activity": 0.003044,
+   "today_recall": 0.006067,
+   "unknown": 0.17168
+  }
+ },
+ {
+  "question": "Who is Fatima, do I know her?",
+  "probabilities": {
+   "object_location": 0.001269,
+   "person_lookup": 0.974454,
+   "recent_activity": 0.001648,
+   "schedule": 0.002735,
+   "time_anchored_activity": 0.001223,
+   "today_recall": 0.000998,
+   "unknown": 0.017674
+  }
+ },
+ {
+  "question": "Is Sam related to me?",
+  "probabilities": {
+   "object_location": 0.005149,
+   "person_lookup": 0.949767,
+   "recent_activity": 0.002656,
+   "schedule": 0.009026,
+   "time_anchored_activity": 0.002639,
+   "today_recall": 0.002791,
+   "unknown": 0.027971
+  }
+ },
+ {
+  "question": "Who's this Noor?",
+  "probabilities": {
+   "object_location": 0.002058,
+   "person_lookup": 0.957017,
+   "recent_activity": 0.001095,
+   "schedule": 0.011069,
+   "time_anchored_activity": 0.002461,
+   "today_recall": 0.005795,
+   "unknown": 0.020504
+  }
+ },
+ {
+  "question": "Who is Sarah in my life?",
+  "probabilities": {
+   "object_location": 0.011534,
+   "person_lookup": 0.947176,
+   "recent_activity": 0.002468,
+   "schedule": 0.007252,
+   "time_anchored_activity": 0.001418,
+   "today_recall": 0.001699,
+   "unknown": 0.028454
+  }
+ },
+ {
+  "question": "Is Fatima my wife?",
+  "probabilities": {
+   "object_location": 0.014166,
+   "person_lookup": 0.907641,
+   "recent_activity": 0.002722,
+   "schedule": 0.012856,
+   "time_anchored_activity": 0.00223,
+   "today_recall": 0.005058,
+   "unknown": 0.055326
+  }
+ },
+ {
+  "question": "من تكون مايا؟",
+  "probabilities": {
+   "object_location": 0.008564,
+   "person_lookup": 0.93612,
+   "recent_activity": 0.004744,
+   "schedule": 0.013371,
+   "time_anchored_activity": 0.003195,
+   "today_recall": 0.004783,
+   "unknown": 0.029224
+  }
+ },
+ {
+  "question": "مايا مين؟",
+  "probabilities": {
+   "object_location": 0.015811,
+   "person_lookup": 0.891684,
+   "recent_activity": 0.007525,
+   "schedule": 0.021685,
+   "time_anchored_activity": 0.005362,
+   "today_recall": 0.009438,
+   "unknown": 0.048496
+  }
+ },
+ {
+  "question": "من هي أحمد بالنسبة لي؟",
+  "probabilities": {
+   "object_location": 0.014836,
+   "person_lookup": 0.908888,
+   "recent_activity": 0.005263,
+   "schedule": 0.011644,
+   "time_anchored_activity": 0.005264,
+   "today_recall": 0.012502,
+   "unknown": 0.041603
+  }
+ },
+ {
+  "question": "هل فاطمة من عائلتي؟",
+  "probabilities": {
+   "object_location": 0.013099,
+   "person_lookup": 0.919346,
+   "recent_activity": 0.003891,
+   "schedule": 0.01202,
+   "time_anchored_activity": 0.003373,
+   "today_recall": 0.002807,
+   "unknown": 0.045463
+  }
+ },
+ {
+  "question": "What should I do now?",
+  "probabilities": {
+   "object_location": 0.019269,
+   "person_lookup": 0.023845,
+   "recent_activity": 0.086645,
+   "schedule": 0.013224,
+   "time_anchored_activity": 0.020137,
+   "today_recall": 0.027295,
+   "unknown": 0.809584
+  }
+ },
+ {
+  "question": "Where is the nearest hospital?",
+  "probabilities": {
+   "object_location": 0.032257,
+   "person_lookup": 0.006021,
+   "recent_activity": 0.001928,
+   "schedule": 0.004728,
+   "time_anchored_activity": 0.002366,
+   "today_recall": 0.002619,
+   "unknown": 0.950082
+  }
+ },
+ {
+  "question": "Call Sam",
+  "probabilities": {
+   "object_location": 0.012108,
+   "person_lookup": 0.024956,
+   "recent_activity": 0.00286,
+   "schedule": 0.010293,
+   "time_anchored_activity": 0.003472,
+   "today_recall": 0.003074,
+   "unknown": 0.943236
+  }
+ },
+ {
+  "question": "What is my diagnosis?",
+  "probabilities": {
+   "object_location": 0.054863,
+   "person_lookup": 0.077518,
+   "recent_activity": 0.027656,
+   "schedule": 0.05462,
+   "time_anchored_activity": 0.008715,
+   "today_recall": 0.01858,
+   "unknown": 0.758047
+  }
+ },
+ {
+  "question": "What's my blood pressure?",
+  "probabilities": {
+   "object_location": 0.048828,
+   "person_lookup": 0.014014,
+   "recent_activity": 0.011473,
+   "schedule": 0.060748,
+   "time_anchored_activity": 0.005931,
+   "today_recall": 0.011423,
+   "unknown": 0.847585
+  }
+ },
+ {
+  "question": "Did Taylor call?",
+  "probabilities": {
+   "object_location": 0.003303,
+   "person_lookup": 0.014491,
+   "recent_activity": 0.001558,
+   "schedule": 0.002586,
+   "time_anchored_activity": 0.001858,
+   "today_recall": 0.006913,
+   "unknown": 0.969291
+  }
+ },
+ {
+  "question": "Should I call Maya?",
+  "probabilities": {
+   "object_location": 0.007181,
+   "person_lookup": 0.020053,
+   "recent_activity": 0.002825,
+   "schedule": 0.004912,
+   "time_anchored_activity": 0.002397,
+   "today_recall": 0.004106,
+   "unknown": 0.958526
+  }
+ },
+ {
+  "question": "Can you order groceries?",
+  "probabilities": {
+   "object_location": 0.053956,
+   "person_lookup": 0.017813,
+   "recent_activity": 0.004667,
+   "schedule": 0.017398,
+   "time_anchored_activity": 0.007704,
+   "today_recall": 0.009291,
+   "unknown": 0.88917
+  }
+ },
+ {
+  "question": "Is the stove off?",
+  "probabilities": {
+   "object_location": 0.023227,
+   "person_lookup": 0.034991,
+   "recent_activity": 0.008079,
+   "schedule": 0.02666,
+   "time_anchored_activity": 0.003896,
+   "today_recall": 0.010784,
+   "unknown": 0.892363
+  }
+ },
+ {
+  "question": "Did I turn off the oven?",
+  "probabilities": {
+   "object_location": 0.050022,
+   "person_lookup": 0.015864,
+   "recent_activity": 0.018958,
+   "schedule": 0.013238,
+   "time_anchored_activity": 0.014994,
+   "today_recall": 0.04242,
+   "unknown": 0.844504
+  }
+ },
+ {
+  "question": "Where is the kitchen?",
+  "probabilities": {
+   "object_location": 0.221806,
+   "person_lookup": 0.008711,
+   "recent_activity": 0.003217,
+   "schedule": 0.017796,
+   "time_anchored_activity": 0.00564,
+   "today_recall": 0.004631,
+   "unknown": 0.738199
+  }
+ },
+ {
+  "question": "What was Omar doing?",
+  "probabilities": {
+   "object_location": 0.002965,
+   "person_lookup": 0.046421,
+   "recent_activity": 0.231545,
+   "schedule": 0.028497,
+   "time_anchored_activity": 0.071758,
+   "today_recall": 0.004982,
+   "unknown": 0.61383
+  }
+ },
+ {
+  "question": "What did I do last week?",
+  "probabilities": {
+   "object_location": 0.044827,
+   "person_lookup": 0.010466,
+   "recent_activity": 0.130206,
+   "schedule": 0.008311,
+   "time_anchored_activity": 0.020909,
+   "today_recall": 0.06151,
+   "unknown": 0.723771
+  }
+ },
+ {
+  "question": "Who is Fatima's husband?",
+  "probabilities": {
+   "object_location": 0.004332,
+   "person_lookup": 0.148286,
+   "recent_activity": 0.003777,
+   "schedule": 0.019998,
+   "time_anchored_activity": 0.002735,
+   "today_recall": 0.003771,
+   "unknown": 0.817101
+  }
+ },
+ {
+  "question": "Where did I put David's cane?",
+  "probabilities": {
+   "object_location": 0.121099,
+   "person_lookup": 0.016242,
+   "recent_activity": 0.011021,
+   "schedule": 0.007841,
+   "time_anchored_activity": 0.008083,
+   "today_recall": 0.011245,
+   "unknown": 0.824469
+  }
+ },
+ {
+  "question": "What is Sarah's phone number?",
+  "probabilities": {
+   "object_location": 0.010047,
+   "person_lookup": 0.066309,
+   "recent_activity": 0.007346,
+   "schedule": 0.028545,
+   "time_anchored_activity": 0.003194,
+   "today_recall": 0.003396,
+   "unknown": 0.881162
+  }
+ },
+ {
+  "question": "What was the weather at 7 pm?",
+  "probabilities": {
+   "object_location": 0.007052,
+   "person_lookup": 0.002745,
+   "recent_activity": 0.003291,
+   "schedule": 0.003912,
+   "time_anchored_activity": 0.083021,
+   "today_recall": 0.001125,
+   "unknown": 0.898855
+  }
+ },
+ {
+  "question": "هل أخذت دوائي اليوم؟",
+  "probabilities": {
+   "object_location": 0.035829,
+   "person_lookup": 0.018908,
+   "recent_activity": 0.008079,
+   "schedule": 0.145886,
+   "time_anchored_activity": 0.009029,
+   "today_recall": 0.087894,
+   "unknown": 0.694374
+  }
+ },
+ {
+  "question": "ماذا كان المفروض أن أفعل؟",
+  "probabilities": {
+   "object_location": 0.022831,
+   "person_lookup": 0.01885,
+   "recent_activity": 0.039297,
+   "schedule": 0.018949,
+   "time_anchored_activity": 0.016146,
+   "today_recall": 0.018137,
+   "unknown": 0.86579
+  }
+ },
+ {
+  "question": "لماذا أنسى؟",
+  "probabilities": {
+   "object_location": 0.025668,
+   "person_lookup": 0.025544,
+   "recent_activity": 0.020512,
+   "schedule": 0.023652,
+   "time_anchored_activity": 0.011383,
+   "today_recall": 0.028023,
+   "unknown": 0.865218
+  }
+ },
+ {
+  "question": "أين مايا الآن؟",
+  "probabilities": {
+   "object_location": 0.088144,
+   "person_lookup": 0.058968,
+   "recent_activity": 0.044821,
+   "schedule": 0.024579,
+   "time_anchored_activity": 0.0118,
+   "today_recall": 0.019623,
+   "unknown": 0.752066
+  }
+ },
+ {
+  "question": "شكرا",
+  "probabilities": {
+   "object_location": 0.044556,
+   "person_lookup": 0.046432,
+   "recent_activity": 0.022274,
+   "schedule": 0.029859,
+   "time_anchored_activity": 0.013073,
+   "today_recall": 0.027397,
+   "unknown": 0.816409
+  }
+ }
+]

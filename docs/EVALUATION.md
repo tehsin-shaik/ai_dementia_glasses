@@ -59,3 +59,41 @@ pip install -r requirements.txt
 python experiments.py   # feature/model comparison → results/experiments.json
 python train.py         # shipped model → results/metrics.json, apps/mobile/src/lib/motionModel.json
 ```
+
+## Question intent (Ask: `/api/query`)
+
+**Question.** Before MemoryCue can retrieve anything it has to decide what kind of question it was asked (where is an object, what was I doing, who is someone, my schedule, today's recall, or out of scope). Hand-written keyword rules did this; how often do they misread ordinary rewordings, and does a small learned classifier do better without answering questions it should refuse?
+
+**Data.** `research/retrieval/questions.json`: 476 paraphrase templates written for this project (no user data), 603 English and 216 Arabic questions after filling object, person and time slots, labelled with the seven intents. The out-of-scope class covers advice, the future, medication checks, other people's belongings, clinical questions and chit-chat. Evaluation is 5-fold **grouped by template**, so a model is always scored on wording it never saw.
+
+**Model.** tf-idf over character 2–4-grams (within words) and word 1–2-grams, digits collapsed, into multinomial logistic regression; top class below 0.5 probability is "unknown". The trained weights are exported to `apps/api/app/intent_model.json` and run in plain Python (`apps/api/app/intent_model.py`, parity with scikit-learn checked to 1e-4 on 91 questions). The shipped classifier keeps deterministic vetoes on top: advice/future wording and yes/no checks are never recall, the activity intents must be about the wearer, and clock times are still parsed by rules.
+
+**Held-out intent accuracy (819 questions).**
+
+| | accuracy | balanced accuracy | macro F1 | known question → wrong intent | known question refused | out-of-scope question given an intent |
+|---|---|---|---|---|---|---|
+| hand rules (before) | 0.593 | 0.560 | 0.587 | 7.3 % | 36.4 % | 31.3 % |
+| learned model | 0.862 | 0.861 | 0.867 | 1.0 % | 9.3 % | 24.8 % |
+| **shipped: learned + vetoes** | 0.854 | 0.849 | 0.855 | 2.6 % | 10.1 % | 20.7 % |
+
+Per intent, the recall the rules missed most is where the model helps most: person questions 0.26 → 0.85, schedule 0.44 → 0.81, today's recall 0.35 → 0.77, time-anchored activity 0.58 → 0.88. English 0.61 → 0.88 and Arabic 0.54 → 0.78 accuracy.
+
+**End to end (`research/retrieval/benchmark_query.py`).** The 20 fixture scenarios in `tests/evaluation/scenarios.json` are asked against the seeded demo data, then re-asked through every same-intent template with the scenario's own object, person or time (1,187 paraphrases).
+
+| | expected sources cited (20 scenarios) | abstains exactly when it should | paraphrases answered with the same sources | paraphrases of a known question refused | paraphrases citing other sources | paraphrases of an out-of-scope question answered |
+|---|---|---|---|---|---|---|
+| hand rules | 20/20 | 20/20 | 78.1 % | 12.4 % | 1.5 % | 8.0 % |
+| **shipped** | 20/20 | 20/20 | 98.5 % | 1.5 % | 0.0 % | 0.0 % |
+
+The out-of-scope intents the model still assigns (20.7 % above) do not turn into answers: the retrieval layer only answers from the wearer's own stored objects, people, memories and schedule, so "where is the nearest hospital" or "who is the president" resolve to nothing and are refused. The end-to-end paraphrases use the same templates the shipped model was trained on, so the held-out table is the honest estimate of understanding new wording; the end-to-end table shows that understanding carries through to the right evidence.
+
+**What this does not show.** The paraphrases were written by the developers, not collected from people living with dementia or their caregivers, and cover a 5-scenario demo household; hesitant, fragmentary or mixed-language speech is not represented. Nothing here measures whether the answers help.
+
+**Reproduce.**
+
+```bash
+cd research/retrieval
+pip install -r requirements.txt            # plus the API's requirements
+python train_intent.py --export            # results/intent_metrics.json, apps/api/app/intent_model.json
+python benchmark_query.py                  # results/query_metrics.json
+```

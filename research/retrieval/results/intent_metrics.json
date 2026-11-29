@@ -1,0 +1,811 @@
+{
+  "setup": {
+    "questions": 819,
+    "families": 476,
+    "folds": 5,
+    "split": "GroupKFold by paraphrase family",
+    "threshold": 0.5,
+    "features": "char_wb 2-4 tf-idf + word 1-2 tf-idf, digits collapsed",
+    "model": "multinomial logistic regression, class_weight=balanced"
+  },
+  "rules": {
+    "accuracy": 0.5934,
+    "balanced_accuracy": 0.5598,
+    "macro_f1": 0.5869,
+    "wrong_intent_rate": 0.0725,
+    "missed_known_rate": 0.3639,
+    "out_of_scope_answered_rate": 0.3131,
+    "n": 819
+  },
+  "learned": {
+    "accuracy": 0.862,
+    "balanced_accuracy": 0.8609,
+    "macro_f1": 0.8674,
+    "wrong_intent_rate": 0.0097,
+    "missed_known_rate": 0.0934,
+    "out_of_scope_answered_rate": 0.2475,
+    "n": 819
+  },
+  "shipped_learned_plus_vetoes": {
+    "accuracy": 0.8535,
+    "balanced_accuracy": 0.8494,
+    "macro_f1": 0.8549,
+    "wrong_intent_rate": 0.0258,
+    "missed_known_rate": 0.1014,
+    "out_of_scope_answered_rate": 0.2071,
+    "n": 819
+  },
+  "learned_no_threshold": {
+    "accuracy": 0.851,
+    "balanced_accuracy": 0.8761,
+    "macro_f1": 0.8548,
+    "wrong_intent_rate": 0.0258,
+    "missed_known_rate": 0.0419,
+    "out_of_scope_answered_rate": 0.404,
+    "n": 819
+  },
+  "threshold_sweep": {
+    "0.3": {
+      "accuracy": 0.851,
+      "balanced_accuracy": 0.8716,
+      "macro_f1": 0.8537,
+      "wrong_intent_rate": 0.0258,
+      "missed_known_rate": 0.0451,
+      "out_of_scope_answered_rate": 0.3939,
+      "n": 819
+    },
+    "0.35": {
+      "accuracy": 0.8523,
+      "balanced_accuracy": 0.8701,
+      "macro_f1": 0.8543,
+      "wrong_intent_rate": 0.0242,
+      "missed_known_rate": 0.0483,
+      "out_of_scope_answered_rate": 0.3838,
+      "n": 819
+    },
+    "0.4": {
+      "accuracy": 0.8547,
+      "balanced_accuracy": 0.8696,
+      "macro_f1": 0.8584,
+      "wrong_intent_rate": 0.0177,
+      "missed_known_rate": 0.0564,
+      "out_of_scope_answered_rate": 0.3687,
+      "n": 819
+    },
+    "0.45": {
+      "accuracy": 0.8571,
+      "balanced_accuracy": 0.8637,
+      "macro_f1": 0.8602,
+      "wrong_intent_rate": 0.0145,
+      "missed_known_rate": 0.0709,
+      "out_of_scope_answered_rate": 0.3232,
+      "n": 819
+    },
+    "0.5": {
+      "accuracy": 0.862,
+      "balanced_accuracy": 0.8609,
+      "macro_f1": 0.8674,
+      "wrong_intent_rate": 0.0097,
+      "missed_known_rate": 0.0934,
+      "out_of_scope_answered_rate": 0.2475,
+      "n": 819
+    },
+    "0.55": {
+      "accuracy": 0.8486,
+      "balanced_accuracy": 0.8437,
+      "macro_f1": 0.8578,
+      "wrong_intent_rate": 0.0048,
+      "missed_known_rate": 0.1208,
+      "out_of_scope_answered_rate": 0.2323,
+      "n": 819
+    },
+    "0.6": {
+      "accuracy": 0.8352,
+      "balanced_accuracy": 0.8245,
+      "macro_f1": 0.8467,
+      "wrong_intent_rate": 0.0032,
+      "missed_known_rate": 0.1498,
+      "out_of_scope_answered_rate": 0.202,
+      "n": 819
+    }
+  },
+  "by_language": {
+    "en": {
+      "rules": {
+        "accuracy": 0.6119,
+        "balanced_accuracy": 0.5745,
+        "macro_f1": 0.5976,
+        "wrong_intent_rate": 0.0689,
+        "missed_known_rate": 0.3444,
+        "out_of_scope_answered_rate": 0.3137,
+        "n": 603
+      },
+      "learned": {
+        "accuracy": 0.8773,
+        "balanced_accuracy": 0.8736,
+        "macro_f1": 0.8789,
+        "wrong_intent_rate": 0.0111,
+        "missed_known_rate": 0.0778,
+        "out_of_scope_answered_rate": 0.2222,
+        "n": 603
+      },
+      "shipped": {
+        "accuracy": 0.8806,
+        "balanced_accuracy": 0.8729,
+        "macro_f1": 0.8818,
+        "wrong_intent_rate": 0.0156,
+        "missed_known_rate": 0.0844,
+        "out_of_scope_answered_rate": 0.1765,
+        "n": 603
+      }
+    },
+    "ar": {
+      "rules": {
+        "accuracy": 0.5417,
+        "balanced_accuracy": 0.5172,
+        "macro_f1": 0.5518,
+        "wrong_intent_rate": 0.0819,
+        "missed_known_rate": 0.4152,
+        "out_of_scope_answered_rate": 0.3111,
+        "n": 216
+      },
+      "learned": {
+        "accuracy": 0.8194,
+        "balanced_accuracy": 0.824,
+        "macro_f1": 0.8359,
+        "wrong_intent_rate": 0.0058,
+        "missed_known_rate": 0.1345,
+        "out_of_scope_answered_rate": 0.3333,
+        "n": 216
+      },
+      "shipped": {
+        "accuracy": 0.7778,
+        "balanced_accuracy": 0.7759,
+        "macro_f1": 0.7746,
+        "wrong_intent_rate": 0.0526,
+        "missed_known_rate": 0.1462,
+        "out_of_scope_answered_rate": 0.3111,
+        "n": 216
+      }
+    }
+  },
+  "per_intent_recall": {
+    "object_location": {
+      "rules": 0.856,
+      "learned": 0.95,
+      "shipped": 0.928
+    },
+    "recent_activity": {
+      "rules": 0.741,
+      "learned": 0.907,
+      "shipped": 0.907
+    },
+    "time_anchored_activity": {
+      "rules": 0.577,
+      "learned": 0.982,
+      "shipped": 0.883
+    },
+    "today_recall": {
+      "rules": 0.354,
+      "learned": 0.771,
+      "shipped": 0.771
+    },
+    "schedule": {
+      "rules": 0.44,
+      "learned": 0.81,
+      "shipped": 0.81
+    },
+    "person_lookup": {
+      "rules": 0.264,
+      "learned": 0.854,
+      "shipped": 0.854
+    },
+    "unknown": {
+      "rules": 0.687,
+      "learned": 0.753,
+      "shipped": 0.793
+    }
+  },
+  "learned_errors": [
+    [
+      "object_location",
+      "recent_activity",
+      "What did I do with my bag?"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "I need my keys, where are they"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "I need my watch, where are they"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "What did I do with my book?"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "What did I do with my charger?"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "Where did the purse go?"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "Where's the book?"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "Where's the cane?"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "أين هاتفي الآن؟"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "ما أذكر أين حقيبتي"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "هل رأيت جوالي؟"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "هل رأيت محفظتي؟"
+    ],
+    [
+      "object_location",
+      "unknown",
+      "هل رأيت مفاتيحي؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "David?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "How am I related to Taylor?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "Is Sam a friend of mine?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "Maya?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "Tell me about Omar"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "Tell me about Sarah"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "Tell me about Taylor"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "What is my relationship with David?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "What is my relationship with Maya?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "What is my relationship with Omar?"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "فاطمة مين؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "كيف أعرف فاطمة؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "ما صلة أحمد بي؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "ما صلة عمر بي؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "ما صلة مايا بي؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "ما علاقتي بـأحمد؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "ما علاقتي بـعمر؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "من هو سارة؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "هل سارة ابنتي؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "هل عمر ابنتي؟"
+    ],
+    [
+      "person_lookup",
+      "unknown",
+      "هل فاطمة ابنتي؟"
+    ],
+    [
+      "recent_activity",
+      "unknown",
+      "What did I do?"
+    ],
+    [
+      "recent_activity",
+      "unknown",
+      "What have I been doing?"
+    ],
+    [
+      "recent_activity",
+      "unknown",
+      "What was I busy with?"
+    ],
+    [
+      "recent_activity",
+      "unknown",
+      "What was going on just now?"
+    ],
+    [
+      "recent_activity",
+      "unknown",
+      "ما نشاطي الآن؟"
+    ],
+    [
+      "schedule",
+      "person_lookup",
+      "Is David visiting today?"
+    ],
+    [
+      "schedule",
+      "today_recall",
+      "What have I got today?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "Do I have anything this afternoon?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "Is Sam visiting today?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What am I doing today?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What am I supposed to be doing today?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What is my schedule?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What time does Sam arrive?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What time does Sarah arrive?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What time does Taylor arrive?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What's my next appointment?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "What's the plan?"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "ما مواعيدي؟"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "ما هو جدولي اليوم؟"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "ماذا سأفعل اليوم؟"
+    ],
+    [
+      "schedule",
+      "unknown",
+      "هل تأتي فاطمة اليوم؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "What was I doing near 8?"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "What was I doing near ten?"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ten, what was I doing then?"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "أين كنت العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ذكرني ماذا كنت أفعل العاشرة والنصف"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "شو كنت أسوي العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ما الذي كنت أعمله العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ما الذي كنت أفعله العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ماذا فعلت العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ماذا كنت أعمل العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "recent_activity",
+      "ماذا كنت أفعل العاشرة والنصف؟"
+    ],
+    [
+      "time_anchored_activity",
+      "today_recall",
+      "ذكرني ماذا فعلت الساعة الثالثة مساء"
+    ],
+    [
+      "time_anchored_activity",
+      "unknown",
+      "What was I doing when it was 8?"
+    ],
+    [
+      "today_recall",
+      "recent_activity",
+      "What did I do between breakfast and now?"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "Give me a summary of today"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "What did I do this afternoon?"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "What did I do this morning before lunch?"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "What did I do this morning?"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "What have I been doing today?"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "What have I done this morning?"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "ذكرني بيومي"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "شو سويت اليوم؟"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "لخص لي يومي"
+    ],
+    [
+      "today_recall",
+      "unknown",
+      "ما الذي فعلته اليوم؟"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where are Omar's hearing aid?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where did Fatima put my hat?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where did Omar put my medicine box?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where did Taylor put my purse?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where do I live?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where were my purse yesterday?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where were my wallet yesterday?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "Where were my watch yesterday?"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "أين أسكن؟"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "أين الحمام؟"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "أين كانت قبعتي أمس؟"
+    ],
+    [
+      "unknown",
+      "object_location",
+      "أين كانت محفظتي أمس؟"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Is David angry with me?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Is Omar angry with me?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Is Taylor angry with me?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "What is Omar's phone number?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Who called me?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Who is David's husband?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Who is Fatima's husband?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Who is Maya's husband?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "Who is my doctor?"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "ما رقم هاتف سارة؟"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "من طبيبي؟"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "من هو الرئيس؟"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "هل أحمد غاضبة مني؟"
+    ],
+    [
+      "unknown",
+      "person_lookup",
+      "هل نور غاضبة مني؟"
+    ],
+    [
+      "unknown",
+      "recent_activity",
+      "What did I do last week?"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "Do I have dementia?"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "What am I supposed to do next?"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "What's my name?"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "When is my next doctor's appointment?"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "ما هو اليوم؟"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "متى موعد الطبيب القادم؟"
+    ],
+    [
+      "unknown",
+      "schedule",
+      "هل أخذت دوائي اليوم؟"
+    ],
+    [
+      "unknown",
+      "time_anchored_activity",
+      "What was I doing yesterday at 10 o'clock?"
+    ],
+    [
+      "unknown",
+      "time_anchored_activity",
+      "What was I doing yesterday at 3 in the afternoon?"
+    ],
+    [
+      "unknown",
+      "time_anchored_activity",
+      "What was I doing yesterday at 8?"
+    ],
+    [
+      "unknown",
+      "today_recall",
+      "What did Sam do today?"
+    ],
+    [
+      "unknown",
+      "today_recall",
+      "What did Sarah do today?"
+    ],
+    [
+      "unknown",
+      "today_recall",
+      "ماذا فعلت سارة اليوم؟"
+    ],
+    [
+      "unknown",
+      "today_recall",
+      "ماذا فعلت فاطمة اليوم؟"
+    ]
+  ]
+}

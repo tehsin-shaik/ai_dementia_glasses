@@ -96,6 +96,8 @@ No physical smart glasses are required.
 
 The MVP focuses on these core experiences:
 
+Questions are understood by a small learned intent classifier trained on paraphrases (English and Arabic) and evaluated against the original keyword rules in `docs/EVALUATION.md`; answers are still assembled only from stored records.
+
 ### 1. Recent activity recall
 
 The user can ask:
