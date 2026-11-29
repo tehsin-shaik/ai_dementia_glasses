@@ -1085,6 +1085,43 @@ export default function WearerApp() {
     void recordCapture(capture);
   }
 
+  async function scanObjectLabel(label: string | null) {
+    const requestUserId = activeUserId;
+    const requestProfileVersion = profileVersionRef.current;
+    setHudState("querying");
+    setHudAnswer(null);
+    setHudError(null);
+    setHudEvidence([]);
+    if (label === null) {
+      setHudAnswer(
+        language === "ar"
+          ? "لم أجد ملصق MemoryCue في الصورة. اقترب من الملصق وحاول مرة أخرى."
+          : "No MemoryCue label is in view. Move closer to the sticker and try again.",
+      );
+      setHudState("unknown");
+      return;
+    }
+    try {
+      const response = await memoryCueFetch(`${API_URL}/api/objects/scan`, requestUserId, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label, language }),
+      });
+      if (profileVersionRef.current !== requestProfileVersion) return;
+      if (!response.ok) {
+        throw new Error("The label could not be checked.");
+      }
+      const result = (await response.json()) as { recognized: boolean; answer: string };
+      if (profileVersionRef.current !== requestProfileVersion) return;
+      setHudAnswer(result.answer);
+      setHudState(result.recognized ? "result" : "unknown");
+    } catch (requestError) {
+      if (profileVersionRef.current !== requestProfileVersion) return;
+      setHudError(requestError instanceof Error ? requestError.message : "The label could not be checked.");
+      setHudState("error");
+    }
+  }
+
   function handleCameraRetake() {
     forgetCapture();
     setMemoryImage(null);
@@ -1312,7 +1349,9 @@ export default function WearerApp() {
             onRetake={handleCameraRetake}
             onAnalyze={() => void analyzeImage()}
             onRecognize={(file) => void recognizePerson(file)}
+            onScanLabel={(label) => void scanObjectLabel(label)}
             isRecognizing={isRecognizingFace}
+            recognitionEnabled={glassesModules.length === 0 || enabledModules.some((module) => module.key === "recognition")}
             hudState={hudState}
             hudAnswer={hudAnswer}
             hudError={hudError}

@@ -54,6 +54,7 @@ from .face.base import FaceRecognizerNotConfiguredError, MultipleFacesFoundError
 from .face.service import serialize_embedding
 from .media_storage import read_uploaded_image
 from .modules import module_states, set_module_state
+from .object_labels import label_value, new_label_token
 
 
 router = APIRouter(prefix="/api/caregiver", tags=["caregiver"])
@@ -435,6 +436,15 @@ def delete_face_enrollment(
     return Response(status_code=204)
 
 
+def _object_response(item: ImportantObject) -> ImportantObjectResponse:
+    return ImportantObjectResponse(
+        id=item.id,
+        name=item.name,
+        notes=item.notes,
+        label_value=label_value(item.label_token) if item.label_token else None,
+    )
+
+
 @router.get("/patients/{patient_user_id}/objects", response_model=list[ImportantObjectResponse])
 def list_important_objects(
     patient_user_id: int,
@@ -443,7 +453,7 @@ def list_important_objects(
 ) -> list[ImportantObjectResponse]:
     require_caregiver_access(db, current_caregiver, patient_user_id, "view")
     return [
-        ImportantObjectResponse(id=item.id, name=item.name, notes=item.notes)
+        _object_response(item)
         for item in db.scalars(
             select(ImportantObject)
             .where(ImportantObject.user_id == patient_user_id)
@@ -464,10 +474,11 @@ def create_important_object(
         user_id=patient_user_id,
         name=_required_text(payload.name, "Object name", 120),
         notes=_optional_text(payload.notes, "Object notes", 1000),
+        label_token=new_label_token(),
     )
     db.add(item)
     db.commit()
-    return ImportantObjectResponse(id=item.id, name=item.name, notes=item.notes)
+    return _object_response(item)
 
 
 @router.patch("/patients/{patient_user_id}/objects/{object_id}", response_model=ImportantObjectResponse)
@@ -486,7 +497,7 @@ def update_important_object(
     if "notes" in fields:
         item.notes = _optional_text(fields["notes"], "Object notes", 1000)
     db.commit()
-    return ImportantObjectResponse(id=item.id, name=item.name, notes=item.notes)
+    return _object_response(item)
 
 
 @router.delete("/patients/{patient_user_id}/objects/{object_id}", status_code=204)

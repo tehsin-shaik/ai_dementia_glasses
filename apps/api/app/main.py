@@ -16,6 +16,10 @@ from .cues.routes import router as cues_router
 from .database import SessionLocal, engine, get_db, init_db
 from .migrations import run_migrations
 from .modules import module_states
+from .object_labels import resolve_label
+from .retrieval_service import latest_object_observation
+from . import arabic_text
+from .formatting import format_time
 from .face.routes import router as face_router
 from .identity import get_current_user
 from .episode_service import consolidate_in_background, grounded_episode_titles
@@ -35,6 +39,8 @@ from .rewind_service import DEFAULT_WINDOW_MINUTES, build_rewind
 from .runtime import allowed_origins, seed_if_empty
 from .schemas import (
     ModuleResponse,
+    ObjectScanRequest,
+    ObjectScanResponse,
     HealthResponse,
     Language,
     MemoryListItem,
@@ -90,6 +96,50 @@ def query(
     current_user: User = Depends(get_current_user),
 ) -> QueryResponse:
     return answer_question(db, current_user.id, request.question, request.language)
+
+
+@app.post("/api/objects/scan", response_model=ObjectScanResponse)
+def scan_object_label(
+    payload: ObjectScanRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> ObjectScanResponse:
+    """Resolve a scanned QR label to one of the wearer's own important objects.
+
+    The answer only repeats caregiver-entered text and the latest saved sighting;
+    a label from another profile or an unrelated QR code is reported as unknown.
+    """
+
+    item = resolve_label(db, current_user.id, payload.label)
+    language = payload.language
+    if item is None:
+        answer = "هذا الملصق ليس من أغراضك المحفوظة." if language == "ar" else "This label is not one of your saved objects."
+        return ObjectScanResponse(recognized=False, answer=answer)
+    observation = latest_object_observation(db, current_user.id, item.name)
+    if language == "ar":
+        answer = f"هذه {arabic_text.your_object(item.name)}."
+        if observation is not None:
+            answer += (
+                f" آخر تسجيل {arabic_text.at_place(observation.location)} "
+                f"الساعة {format_time(observation.observed_at, language)}."
+            )
+    else:
+        answer = f"This is your {item.name}."
+        if observation is not None:
+            answer += f" Last recorded on the {observation.location} at {format_time(observation.observed_at, language)}."
+    if item.notes:
+        answer += f" {item.notes}"
+    return ObjectScanResponse(
+        recognized=True,
+        object_id=item.id,
+        name=item.name,
+        notes=item.notes,
+        answer=answer,
+        last_location=observation.location if observation else None,
+        last_seen_at=observation.observed_at if observation else None,
+        source_ids=[f"important_object:{item.id}"]
+        + ([f"object_observation:{observation.id}"] if observation else []),
+    )
 
 
 @app.get("/api/modules", response_model=list[ModuleResponse])

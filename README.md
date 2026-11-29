@@ -239,6 +239,8 @@ The backend uses the local `dlib-bin` runtime with the pretrained `face-recognit
 
 While the webcam is active, choose **Who is this?** to capture and send one current frame to `POST /api/face/recognize`. The wearer sees only a short cue such as:
 
+Choose **What is this?** to read a QR label the caregiver printed for one of that person's **Important objects**. The code is decoded in the browser and only the opaque `memorycue:object:<token>` text goes to `POST /api/objects/scan`, which answers with the caregiver-entered name and the latest saved sighting ("This is your keys. Last recorded on the kitchen counter at 10:18 AM."). Labels from another profile or unrelated QR codes get "This label is not one of your saved objects." Both buttons disappear when the caregiver switches the *Familiar faces and labelled objects* module off.
+
 ```text
 Sarah
 Your daughter

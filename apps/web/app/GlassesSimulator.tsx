@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { decodeLabelFromCanvas, drawVideoToCanvas } from "./labels";
 import { captureVideoFrame } from "./camera";
 import { browserCameraSource, type Capture } from "./capture";
 import { MemoryHudOverlay, MemoryHudState, ProactiveCue, QueryEvidence } from "./MemoryHud";
@@ -29,7 +30,9 @@ type GlassesSimulatorProps = {
   onRetake: () => void;
   onAnalyze: () => void;
   onRecognize: (file: File) => void;
+  onScanLabel: (label: string | null) => void;
   isRecognizing: boolean;
+  recognitionEnabled?: boolean;
   hudState: MemoryHudState;
   hudAnswer: string | null;
   hudError: string | null;
@@ -116,7 +119,9 @@ export default function GlassesSimulator({
   onRetake,
   onAnalyze,
   onRecognize,
+  onScanLabel,
   isRecognizing,
+  recognitionEnabled = true,
   hudState,
   hudAnswer,
   hudError,
@@ -261,6 +266,19 @@ export default function GlassesSimulator({
     }
   }
 
+  function scanCurrentFrame() {
+    if (!videoRef.current || !canvasRef.current) {
+      setCameraError("The camera preview is unavailable.");
+      return;
+    }
+    if (!drawVideoToCanvas(videoRef.current, canvasRef.current)) {
+      setCameraError("The camera image could not be captured.");
+      return;
+    }
+    setCameraError(null);
+    onScanLabel(decodeLabelFromCanvas(canvasRef.current));
+  }
+
   async function recognizeCurrentFrame() {
     if (!videoRef.current || !canvasRef.current) {
       setCameraError("The camera preview is unavailable.");
@@ -357,7 +375,7 @@ export default function GlassesSimulator({
               Capture image
             </button>
           )}
-          {isActive && (
+          {isActive && recognitionEnabled && (
             <button
               className="secondary-button"
               type="button"
@@ -365,6 +383,11 @@ export default function GlassesSimulator({
               disabled={isRecognizing}
             >
               {isRecognizing ? "Checking..." : "Who is this?"}
+            </button>
+          )}
+          {isActive && recognitionEnabled && (
+            <button className="secondary-button" type="button" onClick={scanCurrentFrame} disabled={isRecognizing}>
+              What is this?
             </button>
           )}
           {hasFrame && (

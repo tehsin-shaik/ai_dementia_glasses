@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from .episode_service import consolidate_episodes
 from .memory_service import save_reviewed_moment
+from .object_labels import new_label_token
 from .models import (
     Caregiver,
     CaregiverNote,
@@ -181,7 +182,7 @@ def seed_demo_data(db: Session) -> dict[str, int | list[int]]:
             ]
         )
         db.add_all(
-            [ImportantObject(user_id=user.id, name=name, notes=notes) for name, notes in patient["objects"]]
+            [ImportantObject(label_token=new_label_token(), user_id=user.id, name=name, notes=notes) for name, notes in patient["objects"]]
         )
 
     db.flush()

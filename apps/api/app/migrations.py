@@ -18,6 +18,7 @@ from .memory_service import link_memory
 from .models import (
     Event,
     EventObservation,
+    ImportantObject,
     Memory,
     MemoryObservation,
     ObjectObservation,
@@ -43,16 +44,40 @@ MEMORY_COLUMNS = {
 }
 
 
+# Table -> (column name -> DDL type), added when missing. All are nullable.
+TABLE_COLUMNS = {
+    "memories": MEMORY_COLUMNS,
+    "important_objects": {"label_token": "VARCHAR(32)"},
+}
+
+
 def add_missing_columns(engine: Engine) -> list[str]:
-    existing = {column["name"] for column in inspect(engine).get_columns("memories")}
-    added = [name for name in MEMORY_COLUMNS if name not in existing]
-    if added:
-        # Concurrent cold starts may race here; Postgres can skip columns another instance just added.
-        guard = "IF NOT EXISTS " if engine.dialect.name == "postgresql" else ""
-        with engine.begin() as connection:
-            for name in added:
-                connection.execute(text(f"ALTER TABLE memories ADD COLUMN {guard}{name} {MEMORY_COLUMNS[name]}"))
+    inspector = inspect(engine)
+    added: list[str] = []
+    # Concurrent cold starts may race here; Postgres can skip columns another instance just added.
+    guard = "IF NOT EXISTS " if engine.dialect.name == "postgresql" else ""
+    for table, columns in TABLE_COLUMNS.items():
+        if not inspector.has_table(table):
+            continue
+        existing = {column["name"] for column in inspector.get_columns(table)}
+        missing = [name for name in columns if name not in existing]
+        if missing:
+            with engine.begin() as connection:
+                for name in missing:
+                    connection.execute(text(f"ALTER TABLE {table} ADD COLUMN {guard}{name} {columns[name]}"))
+        added.extend(f"{table}.{name}" for name in missing)
     return added
+
+
+def backfill_object_labels(db: Session) -> int:
+    """Give every important object without a label token one, so caregivers can print it."""
+
+    from .object_labels import new_label_token
+
+    rows = list(db.scalars(select(ImportantObject).where(ImportantObject.label_token.is_(None))))
+    for row in rows:
+        row.label_token = new_label_token()
+    return len(rows)
 
 
 def legacy_memories(db: Session) -> list[Memory]:
@@ -141,5 +166,6 @@ def run_migrations(engine: Engine, session_factory) -> int:
             if not db.scalar(select(User.id).limit(1)):
                 return 0
             migrated = backfill_legacy_memories(db)
+            backfill_object_labels(db)
             db.commit()
             return migrated

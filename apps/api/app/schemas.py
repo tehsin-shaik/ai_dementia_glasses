@@ -131,6 +131,23 @@ class ImportantObjectResponse(BaseModel):
     id: int
     name: str
     notes: str | None
+    label_value: str | None = None
+
+
+class ObjectScanRequest(BaseModel):
+    label: str = Field(min_length=1, max_length=200)
+    language: Language = "en"
+
+
+class ObjectScanResponse(BaseModel):
+    recognized: bool
+    object_id: int | None = None
+    name: str | None = None
+    notes: str | None = None
+    answer: str
+    last_location: str | None = None
+    last_seen_at: datetime | None = None
+    source_ids: list[str] = Field(default_factory=list)
 
 
 class ImportantObjectCreate(BaseModel):

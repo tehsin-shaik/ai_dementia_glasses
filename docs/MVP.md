@@ -152,6 +152,12 @@ Each module declares where it can honestly run. `browser` modules work in any br
 
 Caregivers with `manage_profile` permission see a **Glasses modules** tab at `/caregiver` with one switch per module (`GET`/`PATCH /api/caregiver/patients/{id}/modules`). Every module is on by default; a switched-off module disappears from the wearer's module strip on `/app` (`GET /api/modules`, scoped to the selected profile). Module state is stored per patient in `patient_modules` and never changes stored memories, retrieval, or answers.
 
+## QR-Labelled Objects
+
+Stage 10 gives the `recognition` module its second half: objects a caregiver has already listed under **Important objects** can carry a printed QR label. Every important object gets an opaque `label_token` (random hex, stored in `important_objects.label_token`; existing rows are backfilled on startup). The caregiver page shows a **QR label** for each object, rendered in the browser from `memorycue:object:<token>`; the sticker therefore holds no name and no patient identity.
+
+With the camera on, the wearer chooses **What is this?**. The browser decodes the QR code locally (`jsqr`) and sends only the decoded text to `POST /api/objects/scan`, scoped to the selected profile. The answer repeats the caregiver-entered name and notes, plus the latest saved sighting when one exists ("This is your keys. Last recorded on the kitchen counter at 10:18 AM."). A label from another profile, an unrelated QR code, or no code in view all produce an unknown answer; no object is ever guessed from appearance. **Who is this?** and **What is this?** are hidden when the caregiver switches the `recognition` module off.
+
 ## Approved Known-Person Recognition
 
 Stage 7 adds opt-in recognition for people already present in a patient's caregiver-managed `Person` records. A caregiver with `manage_people` permission uploads a reference image containing exactly one face. The local API converts it to a pretrained dlib 128-dimensional ResNet embedding through the `dlib-bin` runtime and `face-recognition-models` package, then stores only that derived embedding in a patient-scoped enrollment row.

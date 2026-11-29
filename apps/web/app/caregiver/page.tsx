@@ -1,5 +1,6 @@
 "use client";
 
+import QRCode from "qrcode";
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 
 import {
@@ -46,6 +47,7 @@ type ImportantObject = {
   id: number;
   name: string;
   notes: string | null;
+  label_value?: string | null;
 };
 
 type ScheduleItem = {
@@ -170,6 +172,35 @@ const AVAILABILITY_LABEL: Record<ModuleAvailability, string> = {
   simulated: "Simulated device",
 };
 
+function ObjectLabel({ name, value }: { name: string; value: string }) {
+  const [dataUrl, setDataUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    QRCode.toDataURL(value, { margin: 1, width: 160, errorCorrectionLevel: "M" })
+      .then((url) => {
+        if (!cancelled) setDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setDataUrl(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [value]);
+  return (
+    <details className="object-label">
+      <summary>QR label</summary>
+      <div className="object-label-body">
+        {dataUrl ? <img src={dataUrl} alt={`QR label for ${name}`} width={160} height={160} /> : null}
+        <p className="caregiver-muted">
+          Print this and stick it on the {name}. The glasses read it with <strong>What is this?</strong>. The code holds
+          only a random token, not the name.
+        </p>
+      </div>
+    </details>
+  );
+}
+
 function parseModules(payload: unknown): GlassesModule[] {
   if (!Array.isArray(payload)) {
     throw new Error("Unexpected module data.");
@@ -234,7 +265,8 @@ function parseObjects(payload: unknown): ImportantObject[] {
         isRecord(item) &&
         typeof item.id === "number" &&
         typeof item.name === "string" &&
-        (item.notes === null || typeof item.notes === "string"),
+        (item.notes === null || typeof item.notes === "string") &&
+        (item.label_value === undefined || item.label_value === null || typeof item.label_value === "string"),
     )
   ) {
     throw new Error("The important-object list returned an invalid response.");
@@ -1208,6 +1240,7 @@ export default function CaregiverPage() {
                   }
                 />
               </div>
+              {item.label_value && <ObjectLabel name={item.name} value={item.label_value} />}
               <div className="caregiver-record-actions">
                 <button className="text-button" type="button" onClick={() => void saveObject(item)} disabled={!canManageObjects || savingKey !== null}>
                   Save

@@ -2593,3 +2593,39 @@ def test_glasses_modules_default_on_and_caregiver_can_switch_them(client: TestCl
         ).status_code
         == 404
     )
+
+
+def test_qr_labels_resolve_only_inside_the_wearers_own_profile(client: TestClient) -> None:
+    seed(client)
+    objects = client.get("/api/caregiver/patients/1/objects", headers=caregiver_headers(1)).json()
+    keys = next(item for item in objects if item["name"].lower() == "keys")
+    assert keys["label_value"].startswith("memorycue:object:")
+
+    scan = client.post("/api/objects/scan", headers=user_headers(1), json={"label": keys["label_value"]})
+    assert scan.status_code == 200
+    body = scan.json()
+    assert body["recognized"] is True
+    assert body["answer"].startswith("This is your keys.")
+    assert "Last recorded on the kitchen counter at" in body["answer"]
+    assert body["source_ids"][0] == f"important_object:{keys['id']}"
+
+    arabic = client.post(
+        "/api/objects/scan", headers=user_headers(1), json={"label": keys["label_value"], "language": "ar"}
+    ).json()
+    assert arabic["answer"].startswith("هذه مفاتيحك.")
+
+    other_profile = client.post("/api/objects/scan", headers=user_headers(2), json={"label": keys["label_value"]})
+    assert other_profile.status_code == 200
+    assert other_profile.json()["recognized"] is False
+    assert other_profile.json()["name"] is None
+
+    unrelated = client.post("/api/objects/scan", headers=user_headers(1), json={"label": "https://example.com/menu"})
+    assert unrelated.json()["recognized"] is False
+
+    created = client.post(
+        "/api/caregiver/patients/1/objects", headers=caregiver_headers(1), json={"name": "Glasses case"}
+    ).json()
+    assert created["label_value"].startswith("memorycue:object:")
+    assert created["label_value"] != keys["label_value"]
+    fresh = client.post("/api/objects/scan", headers=user_headers(1), json={"label": created["label_value"]}).json()
+    assert fresh["answer"] == "This is your Glasses case."

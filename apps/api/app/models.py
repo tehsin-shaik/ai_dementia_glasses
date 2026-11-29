@@ -286,6 +286,7 @@ class ImportantObject(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    label_token: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
 
 
 class CaregiverNote(Base):
