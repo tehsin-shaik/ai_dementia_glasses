@@ -1,10 +1,21 @@
-# OurLife reference review
+# Related work and licensing notes
 
-MemoryCue was compared against OurLife
-(https://github.com/VictorChenCA/RealityHacks26-OurLife, reviewed at commit
-`49128421760856bbbd5c7b7ca6cdc8c637591d84`) to find functionality worth bringing
-into this project. This document records what was reviewed, what was adopted,
-and the licensing basis for each decision.
+What MemoryCue builds on, what it was compared against, and the licensing basis for each. Nothing listed here was copied into this repository; the code, prompts, schemas and assets are MemoryCue's own.
+
+## Public datasets used for the learned components
+
+| Dataset | Used for | Terms |
+|---|---|---|
+| **MotionSense** (Malekzadeh et al., 2018) | phone motion classifier, `research/motion` | open data, GitHub release |
+| **UCI HAR** (Anguita et al., 2013) | phone motion classifier, cross-placement test | UCI Machine Learning Repository, CC BY 4.0 |
+| **Breakfast Actions** (Kuehne, Arslan and Serre, CVPR 2014) | activity-event scorer, `research/events`; text labels only, no video | research use, as redistributed with the MS-TCN release |
+
+The question paraphrases in `research/retrieval/questions.json` were written for this project and contain no user data. Full numbers: [EVALUATION.md](EVALUATION.md).
+
+## Comparable prototypes
+
+**OurLife** (https://github.com/VictorChenCA/RealityHacks26-OurLife, reviewed at commit
+`49128421760856bbbd5c7b7ca6cdc8c637591d84`), a hackathon prototype pairing Ray-Ban Meta glasses with a caregiver app. It was reviewed once, early on, to see which capabilities a wearable memory aid is expected to have. The rest of this page records what was reviewed, what was then implemented independently, and the licensing basis.
 
 ## Licensing
 

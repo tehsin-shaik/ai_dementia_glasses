@@ -289,11 +289,11 @@ cd research/motion    && python train.py                     # needs MotionSense
 │   ├── motion/         IMU feature pipeline, cross-dataset evaluation, JSON export
 │   └── make_figures.py
 ├── tests/evaluation/   20-scenario question rubric shared by API tests and the benchmark
-├── docs/               MVP.md · EVALUATION.md · MEMORY_ARCHITECTURE.md · DEPLOY.md · images/
+├── docs/               MVP.md · EVALUATION.md · MEMORY_ARCHITECTURE.md · architecture.md · DEPLOY.md · RELATED_WORK.md · images/ · history/
 └── AGENTS.md           rules for contributors and coding agents
 ```
 
-Further reading: [MVP definition](docs/MVP.md) · [Architecture](docs/architecture.md) · [Memory architecture](docs/MEMORY_ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Deploying](docs/DEPLOY.md) · [OurLife reference and licensing notes](docs/OURLIFE_REFERENCE.md).
+Further reading: [MVP definition](docs/MVP.md) · [Architecture](docs/architecture.md) · [Memory architecture](docs/MEMORY_ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Deploying](docs/DEPLOY.md) · [Related work and licensing](docs/RELATED_WORK.md).
 
 ## 10. Data and model credits
 

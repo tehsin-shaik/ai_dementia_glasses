@@ -32,9 +32,14 @@ changing it. `ALLOWED_ORIGINS` is only needed when the frontend runs on a
 different origin than the API (for example a locally run web app pointed at the
 hosted API); requests from an unlisted origin are rejected by CORS.
 
-The production URL is built from the repository's production branch. The demo
-work lives on `demo`, so set **Settings → Git → Production Branch** to `demo`
-(or merge `demo` into `main` first).
+The production URL is built from the repository's production branch. Set
+**Settings → Git → Production Branch** to the branch you actually work on
+(`default` at the time of writing); pushes to other branches only produce
+preview deployments.
+
+Images are served as static files (`images.unoptimized` in `next.config.mjs`),
+because this routing has no Vercel image-optimizer endpoint for the web
+service; the shipped WebP/PNG files are already sized for the page.
 
 ## Dependencies
 

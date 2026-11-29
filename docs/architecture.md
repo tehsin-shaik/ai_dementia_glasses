@@ -1,6 +1,27 @@
-# Architecture Direction
+# Architecture
 
-The initial system is intentionally simple:
+How the pieces fit: one capture path that ends in a reviewed Memory, one question path that ends in a grounded answer or an honest "I don't know", and the boundaries (device, identity, caregiver, vision provider) that keep each part replaceable. Storage details for the memory layers are in [MEMORY_ARCHITECTURE.md](MEMORY_ARCHITECTURE.md); numbers for the learned parts in [EVALUATION.md](EVALUATION.md).
+
+<p align="center"><img src="images/architecture.svg" alt="MemoryCue architecture: capture to memory, ask to answer" width="900"></p>
+
+## Code map
+
+| Path | Role |
+|---|---|
+| `apps/api/app/observation_service.py` | single ingestion boundary for every capture source |
+| `apps/api/app/event_service.py`, `activity_model.py` | Observation → Event; learned activity scorer with rule fallback |
+| `apps/api/app/episode_service.py` | Event → Episode grouping (20-minute windows) |
+| `apps/api/app/memory_service.py`, `correction_service.py` | reviewed Memory, caregiver corrections with history |
+| `apps/api/app/query_service.py`, `intent_model.py`, `retrieval_service.py`, `spoken_time.py` | Ask: learned intent + vetoes, retrieval, abstention, clock-time parsing |
+| `apps/api/app/cues/` | conservative proactive cue engine |
+| `apps/api/app/face/`, `vision/` | opt-in local face matching; provider-neutral vision analysis |
+| `apps/api/app/caregiver.py`, `authorization.py`, `identity.py` | caregiver portal routes, link-based permissions, development identity headers |
+| `apps/web/app/` | product page, `/app`, `/caregiver`, `/experience`, `/demo` |
+| `apps/mobile/src/` | Expo app: Home, Reminders, Memories; See, Call, Safe; on-device motion model |
+
+## The two paths
+
+The capture path, in the order a photo travels:
 
 ```text
 Camera / Simulator
@@ -84,16 +105,18 @@ The web client is organized around the different people and tasks in the prototy
 ```text
 Product overview (/)
         |
-        +--> Wearer app (/app) ------> camera, cues, capture, AI review
+        +--> Wearer app (/app) ------> ask, camera, cues, capture, review
         |
-        +--> Caregiver setup (/caregiver) -> patient context and approvals
+        +--> First-person experience (/experience) -> 3D morning through the glasses
+        |
+        +--> Caregiver setup (/caregiver) -> patient context, review, corrections
         |
         +--> Demo workspace (/demo) ------> seed data and inspect responses
 ```
 
 The product page is a public-facing introduction. The wearer route is the glasses-style interaction surface and keeps development diagnostics out of the primary experience. Caregiver setup remains a calm, form-oriented management surface. The demo workspace exposes local profile switching, deterministic seed data, recent memories, and raw query details for development. These routes share the existing API contracts and identity headers; the route separation is a presentation change, not a new authorization boundary.
 
-The frontend uses two intentional type roles: editorial/display moments use an Apple Garamond-style serif with legal system fallbacks, while application UI uses an SF Pro/system sans-serif stack. The distinction is limited to presentation and does not introduce proprietary font files.
+The frontend uses two type roles: Instrument Serif for headlines and Inter for everything interactive, loaded through `next/font`; the phone app uses the same pair. `/experience` is a first-person 3D walk through a morning with the glasses, and the product page carries the explorable glasses concept (Three.js).
 
 ## Contextual HUD Query Flow
 

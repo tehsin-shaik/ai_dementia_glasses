@@ -1,5 +1,9 @@
 # MemoryCue MVP
 
+The scope document. Each section below is one capability the prototype has today, in the order it was added; the last sections list the questions the demo must answer, the seeded demo data, and what is deliberately *not* in scope. Read this before changing behaviour; `AGENTS.md` asks that scope changes update this file.
+
+<p align="center"><img src="images/architecture.svg" alt="Capture → Perception → Observation → Event → Episode → caregiver review → Memory; Ask → Understand → Retrieve → Answer or abstain" width="900"></p>
+
 ## MVP Goal
 
 Build a browser-based software prototype that explores how reviewed, saved context could support a future smart-glasses experience.
@@ -84,7 +88,7 @@ Correction is caregiver-initiated only. There is no automatic learning, no infer
 
 ## Time-anchored Recall, Second Vision Provider, and Durable Photos
 
-Stage 12 adds three small capabilities identified while reviewing the OurLife reference project (see `docs/OURLIFE_REFERENCE.md`). All three are independent implementations inside MemoryCue's existing modules.
+Stage 12 adds three small capabilities identified while reviewing comparable prototypes (see `docs/RELATED_WORK.md`). All three are independent implementations inside MemoryCue's existing modules.
 
 * **Time-anchored recall.** "What was I doing at 10 AM?" (or `ماذا كنت أفعل الساعة 10 صباحًا؟`) answers with the saved moment in progress at that time today: the latest saved moment at or up to 30 minutes before it. The answer states the saved moment's own time. Spoken times are understood too: "ten AM", "ten thirty", "half past ten", "quarter to eleven", "noon", and Arabic "الساعة العاشرة صباحا", "العاشرة والنصف", "الحادية عشرة إلا ربع". No saved moment in that window, an impossible time, or a time MemoryCue cannot read with confidence returns the standard unknown answer; a question that names a time never falls back to the latest activity.
 * **Gemini as an alternative vision provider.** `VISION_PROVIDER` accepts `openai` or `gemini`. Exactly one provider is configured at a time, both use the same instructions, schema, and validation, and suggestions still require review before saving. Bundled demo scenes never call either provider.

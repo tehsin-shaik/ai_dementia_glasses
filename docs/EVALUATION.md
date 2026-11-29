@@ -2,6 +2,14 @@
 
 Numbers behind the parts of MemoryCue that learn from data. Everything here is reproducible from `research/`; nothing here is a clinical claim.
 
+| Component | Replaces | Data | Headline | Section |
+|---|---|---|---|---|
+| Question intent | keyword rules | 819 held-out paraphrases, EN + AR | accuracy 0.59 → 0.85; unsafe out-of-scope answers 8 % → 0 % end to end | [Question intent](#question-intent-ask-apiquery) |
+| Activity events | cue-word rules | Breakfast Actions labels, 52 unseen people | from 25 % of an activity: 0.46 → 0.90 | [Activity events](#activity-events-observation--event) |
+| Motion classifier | none (new) | MotionSense + UCI HAR, 54 subjects | 0.93 within dataset, 0.75–0.79 across placements | [Activity classifier](#activity-classifier-module-5-phone-motion-sensors) |
+
+Figures are produced by `research/make_figures.py` from the JSON results in each `research/*/results/` folder.
+
 ## Activity classifier (module 5, phone motion sensors)
 
 **Question.** Can a small model on a phone's accelerometer tell everyday movement apart well enough to drive the Safe screen's activity reading honestly, and does it survive a change of where the phone is worn?
@@ -44,7 +52,9 @@ The gravity-split features help every model, and most of all across placements (
 
 **Reading the numbers.**
 
-- Within one dataset, split by subject, the shipped model reaches 0.93 balanced accuracy. *Still* and *vigorous* are near-perfect; the remaining confusion is *walking* vs *stairs* (`docs/images/motion-confusion.png`).
+<p align="center"><img src="images/motion-confusion.png" alt="Confusion matrix of the shipped motion model, subject-wise on both datasets" width="520"></p>
+
+- Within one dataset, split by subject, the shipped model reaches 0.93 balanced accuracy. *Still* and *vigorous* are near-perfect; the remaining confusion is *walking* vs *stairs* (figure above).
 - Across placements accuracy is 0.75–0.79: good enough to describe movement in words, not good enough for anything safety-critical. This is why the app says **"activity reading"** and never "fall detected".
 - The exported phone model is the logistic regression trained on both datasets together (0.927 balanced accuracy, subject-wise). It is tiny (35 × 4 weights), runs every 1.3 s on the phone, and is used only to name the movement.
 
@@ -75,6 +85,8 @@ python train.py         # shipped model → results/metrics.json, apps/mobile/sr
 | hand rules (before) | 0.593 | 0.560 | 0.587 | 7.3 % | 36.4 % | 31.3 % |
 | learned model | 0.862 | 0.861 | 0.867 | 1.0 % | 9.3 % | 24.8 % |
 | **shipped: learned + vetoes** | 0.854 | 0.849 | 0.855 | 2.6 % | 10.1 % | 20.7 % |
+
+<p align="center"><img src="images/intent-recall.png" alt="Per-intent recall, hand rules versus the shipped learned classifier" width="760"></p>
 
 Per intent, the recall the rules missed most is where the model helps most: person questions 0.26 → 0.85, schedule 0.44 → 0.81, today's recall 0.35 → 0.77, time-anchored activity 0.58 → 0.88. English 0.61 → 0.88 and Arabic 0.54 → 0.78 accuracy.
 
@@ -114,6 +126,8 @@ python benchmark_query.py                  # results/query_metrics.json
 | first 50 % | 0.714 | 28.6 % | 0.0 % | 0.990 | 0.6 % | 0.4 % |
 | first 75 % | 0.855 | 14.5 % | 0.0 % | 0.999 | 0.1 % | 0.1 % |
 | whole recording | 0.894 | 10.6 % | 0.0 % | 0.999 | 0.1 % | 0.0 % |
+
+<p align="center"><img src="images/activity-early-recognition.png" alt="Accuracy and abstention against the portion of the activity seen, rules versus learned" width="760"></p>
 
 The learned scorer recognises the activity from a quarter of it in 90 % of recordings where the rules stay silent half the time; by the midpoint it is right 99 % of the time. The cost is 4.8 % wrong early answers, which is why the shipped event carries the model's confidence (capped at 0.9), is labelled `model:<activity>` in the caregiver review, and, like every inferred event, is never spoken to the wearer until a caregiver has reviewed it.
 
